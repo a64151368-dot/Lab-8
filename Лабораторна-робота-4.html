@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторна робота № 4 — Визначення питомих теплоємностей речовин</title>
+<meta name="claude:search" content="Покрокова інтерактивна лабораторна робота з фізики для 8 класу: визначення питомої теплоємності металів методом калориметра. Учень налаштовує вбудований симулятор (мідь, залізо, алюміній і вода), заносить вимірювання в таблицю, записує обчислення друком, від руки або фото із зошита, відповідає на контрольні запитання і завантажує PDF-звіт для Classroom. Яскравий шкільний дизайн у теплих і холодних кольорах.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8ee;--paper:rgba(255,255,255,.86);--solid:#ffffff;--field:rgba(255,255,255,.95);--ink:#1c1e29;--mut:#5b6070;--line:rgba(40,50,80,.15);--hot:#e2531c;--hotbg:#ffeadf;--cold:#1a78c2;--coldbg:#e2f1fc;--gold:#f5b335;--ok:#1d8a4e;--okbg:#e3f5ea;--bad:#c7372d;--badbg:#fde8e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}h3{font-size:17px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input[type=text],input[type=date],input:not([type]),select,textarea{background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;min-height:44px;width:100%}
+textarea{min-height:150px;resize:vertical}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}.btn.cold{background:var(--cold);border-color:var(--cold);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}.small{font-size:14px}.scroll{overflow-x:auto}
+.fb{margin-top:10px;padding:9px 14px;border-radius:12px;font-size:15px;font-weight:600}.fb:empty{display:none}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.card{background:var(--paper);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(90,60,20,.12);border:1.5px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vw,22px);margin:14px 0}
+.tag{display:inline-block;font-weight:800;font-size:12px;background:var(--gold);color:#1a1405;border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.fm{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:19px;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bgimg{position:fixed;inset:0;z-index:-2;background:#fff6e6 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22wall%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff6e6%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f7e3c6%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22sky%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238fd3ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23dff4ff%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22beam%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.55%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22metal%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23a9b3c2%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23eef2f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%2397a1b1%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22wood%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23d9a06b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b97d4b%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22hot%22 cx=%22.5%22 cy=%22.5%22 r=%22.5%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffd27a%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23ff9a3c%22 stop-opacity=%22.45%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff7a2f%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22sun%22 cx=%22.5%22 cy=%22.5%22 r=%22.5%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff9d6%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff2a8%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Cg id=%22spark%22%3E%3Cpath d=%22M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z%22 fill=%22%23ffc94d%22/%3E%3C/g%3E%3C/defs%3E%3C%21-- wall %26 floor --%3E%3Crect width=%221600%22 height=%22900%22 fill=%22url(%23wall)%22/%3E%3Crect y=%220%22 width=%221600%22 height=%2240%22 fill=%22%23f3d9b5%22/%3E%3C%21-- windows --%3E%3Cg%3E%3Crect x=%2250%22 y=%2290%22 width=%22380%22 height=%22440%22 rx=%2214%22 fill=%22%23fff%22/%3E%3Crect x=%2266%22 y=%22106%22 width=%22348%22 height=%22408%22 rx=%226%22 fill=%22url(%23sky)%22/%3E%3Ccircle cx=%22330%22 cy=%22170%22 r=%2290%22 fill=%22url(%23sun)%22/%3E%3Ccircle cx=%22330%22 cy=%22170%22 r=%2234%22 fill=%22%23fff4b8%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%22140%22 cy=%22190%22 rx=%2250%22 ry=%2220%22/%3E%3Cellipse cx=%22175%22 cy=%22178%22 rx=%2234%22 ry=%2222%22/%3E%3Cellipse cx=%22270%22 cy=%22270%22 rx=%2244%22 ry=%2216%22/%3E%3C/g%3E%3Cpath d=%22M66 430 Q160 360 260 420 T414 400 V514 H66 Z%22 fill=%22%239ed98a%22/%3E%3Cpath d=%22M66 470 Q200 420 300 470 T414 460 V514 H66 Z%22 fill=%22%237cc76c%22/%3E%3Ccircle cx=%22120%22 cy=%22400%22 r=%2240%22 fill=%22%235fb35a%22/%3E%3Crect x=%22114%22 y=%22420%22 width=%2212%22 height=%2240%22 fill=%22%238a5a33%22/%3E%3Crect x=%22236%22 y=%22106%22 width=%2210%22 height=%22408%22 fill=%22%23fff%22/%3E%3Crect x=%2266%22 y=%22306%22 width=%22348%22 height=%2210%22 fill=%22%23fff%22/%3E%3Crect x=%2240%22 y=%22525%22 width=%22400%22 height=%2218%22 rx=%226%22 fill=%22%23efd7b6%22/%3E%3C/g%3E%3Cpolygon points=%2266,106 414,106 760,640 300,640%22 fill=%22url(%23beam)%22 opacity=%22.7%22/%3E%3C%21-- chalkboard --%3E%3Cg%3E%3Crect x=%22740%22 y=%2280%22 width=%22470%22 height=%22300%22 rx=%2212%22 fill=%22%23b07a4a%22/%3E%3Crect x=%22756%22 y=%2296%22 width=%22438%22 height=%22268%22 rx=%226%22 fill=%22%232f6555%22/%3E%3Cg fill=%22none%22 stroke=%22%23f4f1e6%22 stroke-width=%224%22 stroke-linecap=%22round%22 opacity=%22.9%22%3E%3Ctext x=%22790%22 y=%22160%22 font-family=%22Comic Sans MS,Chalkboard SE,Segoe Print,cursive%22 font-size=%2240%22 fill=%22%23f4f1e6%22 stroke=%22none%22%3EQ = cm(t%E2%82%82 %E2%88%92 t%E2%82%81)%3C/text%3E%3Ctext x=%22790%22 y=%22230%22 font-family=%22Comic Sans MS,Chalkboard SE,Segoe Print,cursive%22 font-size=%2234%22 fill=%22%23ffe08a%22 stroke=%22none%22%3Ec = %3F%3C/text%3E%3Cpath d=%22M1010 330 V220 M1010 330 H1170%22/%3E%3Cpath d=%22M1012 312 L1160 238%22 stroke=%22%239fd8ff%22/%3E%3Cpath d=%22M792 300 q20 -30 40 0 t40 0 t40 0%22 stroke=%22%23ffb38a%22/%3E%3C/g%3E%3Crect x=%22760%22 y=%22372%22 width=%22430%22 height=%2210%22 rx=%224%22 fill=%22%238c5d36%22/%3E%3C/g%3E%3C%21-- shelves --%3E%3Cg%3E%3Crect x=%221270%22 y=%2270%22 width=%22300%22 height=%22560%22 rx=%2210%22 fill=%22%23e7c9a2%22/%3E%3Cg fill=%22%23b9895a%22%3E%3Crect x=%221270%22 y=%22200%22 width=%22300%22 height=%2212%22/%3E%3Crect x=%221270%22 y=%22340%22 width=%22300%22 height=%2212%22/%3E%3Crect x=%221270%22 y=%22480%22 width=%22300%22 height=%2212%22/%3E%3C/g%3E%3C%21-- row 1 --%3E%3Cg%3E%3Ccircle cx=%221330%22 cy=%22170%22 r=%2228%22 fill=%22%23cfeeff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3Cpath d=%22M1304 175 a28 28 0 0 0 52 0 z%22 fill=%22%23ff8fb2%22/%3E%3Crect x=%221322%22 y=%22112%22 width=%2216%22 height=%2234%22 fill=%22%23e6f6ff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3C/g%3E%3Cg%3E%3Cpath d=%22M1400 120 h20 v24 l28 54 h-76 l28 -54 z%22 fill=%22%23e6f6ff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3Cpath d=%22M1384 175 h52 l12 23 h-76 z%22 fill=%22%238fe08a%22/%3E%3C/g%3E%3Cg%3E%3Crect x=%221480%22 y=%22130%22 width=%2250%22 height=%2268%22 rx=%226%22 fill=%22%23e6f6ff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3Crect x=%221483%22 y=%22160%22 width=%2244%22 height=%2236%22 rx=%224%22 fill=%22%237fc8ff%22/%3E%3C/g%3E%3C%21-- row 2: globe %26 scale --%3E%3Cg%3E%3Ccircle cx=%221350%22 cy=%22280%22 r=%2244%22 fill=%22%237fc8ff%22/%3E%3Cpath d=%22M1320 262 q20 -10 30 6 q10 16 -8 26 q-20 4 -22 -32z M1360 252 q20 0 26 20 q-10 10 -22 2z%22 fill=%22%238fd27a%22/%3E%3Crect x=%221346%22 y=%22324%22 width=%228%22 height=%2212%22 fill=%22%238c5d36%22/%3E%3Crect x=%221326%22 y=%22332%22 width=%2248%22 height=%228%22 rx=%223%22 fill=%22%238c5d36%22/%3E%3C/g%3E%3Cg%3E%3Crect x=%221430%22 y=%22300%22 width=%22110%22 height=%2234%22 rx=%226%22 fill=%22%23596274%22/%3E%3Crect x=%221442%22 y=%22308%22 width=%2250%22 height=%2218%22 rx=%223%22 fill=%22%231d2230%22/%3E%3Crect x=%221445%22 y=%22290%22 width=%2280%22 height=%2210%22 rx=%223%22 fill=%22%237b8597%22/%3E%3C/g%3E%3C%21-- row 3 --%3E%3Cg%3E%3Crect x=%221300%22 y=%22400%22 width=%2238%22 height=%2278%22 rx=%228%22 fill=%22%23e6f6ff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3Crect x=%221303%22 y=%22440%22 width=%2232%22 height=%2236%22 rx=%225%22 fill=%22%23ffc06b%22/%3E%3C/g%3E%3Cg%3E%3Crect x=%221350%22 y=%22380%22 width=%2238%22 height=%2298%22 rx=%228%22 fill=%22%23e6f6ff%22 stroke=%22%238fb7cc%22 stroke-width=%223%22/%3E%3Crect x=%221353%22 y=%22430%22 width=%2232%22 height=%2246%22 rx=%225%22 fill=%22%23b59cff%22/%3E%3C/g%3E%3Cg fill=%22%23c86b3c%22%3E%3Crect x=%221420%22 y=%22446%22 width=%2230%22 height=%2230%22 rx=%223%22/%3E%3Crect x=%221456%22 y=%22452%22 width=%2224%22 height=%2224%22 rx=%223%22 fill=%22%239aa1ab%22/%3E%3Crect x=%221486%22 y=%22440%22 width=%2236%22 height=%2236%22 rx=%223%22 fill=%22%23d6dae0%22/%3E%3C/g%3E%3C/g%3E%3C%21-- left side: burner %26 beaker on table --%3E%3Cg%3E%3Crect x=%22170%22 y=%22560%22 width=%22130%22 height=%2210%22 rx=%224%22 fill=%22%2359606e%22/%3E%3Cg stroke=%22%2359606e%22 stroke-width=%227%22%3E%3Cline x1=%22185%22 y1=%22570%22 x2=%22170%22 y2=%22640%22/%3E%3Cline x1=%22285%22 y1=%22570%22 x2=%22300%22 y2=%22640%22/%3E%3C/g%3E%3Cpath d=%22M195 470 h80 v84 q0 8 -8 8 h-64 q-8 0 -8 -8 z%22 fill=%22%23e6f6ff%22 fill-opacity=%22.8%22 stroke=%22%238fb7cc%22 stroke-width=%224%22/%3E%3Crect x=%22199%22 y=%22505%22 width=%2272%22 height=%2254%22 rx=%225%22 fill=%22%237fc8ff%22/%3E%3Cg fill=%22%23fff%22 opacity=%22.8%22%3E%3Ccircle cx=%22220%22 cy=%22530%22 r=%225%22/%3E%3Ccircle cx=%22245%22 cy=%22518%22 r=%224%22/%3E%3Ccircle cx=%22255%22 cy=%22540%22 r=%226%22/%3E%3C/g%3E%3Crect x=%22222%22 y=%22600%22 width=%2226%22 height=%2240%22 rx=%224%22 fill=%22%237b8597%22/%3E%3Cpath d=%22M235 600 q-16 -22 0 -36 q16 14 0 36z%22 fill=%22%23ffb347%22/%3E%3Cpath d=%22M235 598 q-8 -12 0 -22 q8 10 0 22z%22 fill=%22%235fb8ff%22/%3E%3C/g%3E%3C%21-- STUDENT A (girl, tongs) --%3E%3Cg%3E%3Cpath d=%22M520 285 q-80 10 -78 90 q4 50 30 70 l96 0 q26 -20 30 -70 q2 -80 -78 -90z%22 fill=%22%235a3a22%22/%3E%3Cpath d=%22M590 300 q60 40 30 140 q-10 30 -30 20 q20 -60 -10 -130z%22 fill=%22%235a3a22%22/%3E%3Crect x=%22505%22 y=%22370%22 width=%2230%22 height=%2240%22 rx=%2210%22 fill=%22%23f1c39c%22/%3E%3Cpath d=%22M400 660 L410 480 Q420 410 520 400 Q620 410 630 480 L640 660 Z%22 fill=%22%23ffffff%22 stroke=%22%23d3dbe6%22 stroke-width=%223%22/%3E%3Cpath d=%22M492 404 L520 462 L548 404 Z%22 fill=%22%232bb3a3%22/%3E%3Cpath d=%22M492 404 L470 470 L520 462 M548 404 L570 470 L520 462%22 fill=%22none%22 stroke=%22%23d3dbe6%22 stroke-width=%223%22/%3E%3Cellipse cx=%22520%22 cy=%22330%22 rx=%2246%22 ry=%2254%22 fill=%22%23f6cfaa%22/%3E%3Cpath d=%22M474 322 q6 -62 52 -62 q46 0 44 58 q-20 -34 -50 -36 q-30 4 -46 40z%22 fill=%22%235a3a22%22/%3E%3Cellipse cx=%22503%22 cy=%22338%22 rx=%225%22 ry=%227%22 fill=%22%232a2330%22/%3E%3Cellipse cx=%22540%22 cy=%22338%22 rx=%225%22 ry=%227%22 fill=%22%232a2330%22/%3E%3Ccircle cx=%22505%22 cy=%22335%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22542%22 cy=%22335%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Cpath d=%22M494 322 q9 -6 18 -1 M532 321 q9 -5 18 1%22 stroke=%22%235a3a22%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M508 362 q14 12 28 0%22 stroke=%22%23b5533c%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22492%22 cy=%22355%22 r=%228%22 fill=%22%23ff9aa2%22 opacity=%22.45%22/%3E%3Ccircle cx=%22552%22 cy=%22355%22 r=%228%22 fill=%22%23ff9aa2%22 opacity=%22.45%22/%3E%3Crect x=%22482%22 y=%22292%22 width=%2234%22 height=%2220%22 rx=%229%22 fill=%22%239fdcff%22 fill-opacity=%22.8%22 stroke=%22%233a7fb0%22 stroke-width=%223%22/%3E%3Crect x=%22526%22 y=%22292%22 width=%2234%22 height=%2220%22 rx=%229%22 fill=%22%239fdcff%22 fill-opacity=%22.8%22 stroke=%22%233a7fb0%22 stroke-width=%223%22/%3E%3Cpath d=%22M600 440 Q660 470 700 468%22 stroke=%22%23d3dbe6%22 stroke-width=%2250%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M600 440 Q660 470 700 468%22 stroke=%22%23ffffff%22 stroke-width=%2244%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22716%22 cy=%22468%22 r=%2218%22 fill=%22%23f6cfaa%22/%3E%3Cpath d=%22M440 470 Q430 560 470 620%22 stroke=%22%23d3dbe6%22 stroke-width=%2250%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M440 470 Q430 560 470 620%22 stroke=%22%23fff%22 stroke-width=%2244%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C%21-- calorimeter --%3E%3Cg%3E%3Ccircle cx=%22808%22 cy=%22456%22 r=%2278%22 fill=%22url(%23hot)%22/%3E%3Cg stroke=%22%2359606e%22 stroke-width=%226%22 stroke-linecap=%22round%22%3E%3Cline x1=%22720%22 y1=%22462%22 x2=%22790%22 y2=%22450%22/%3E%3Cline x1=%22720%22 y1=%22474%22 x2=%22790%22 y2=%22466%22/%3E%3C/g%3E%3Crect x=%22790%22 y=%22440%22 width=%2236%22 height=%2236%22 rx=%225%22 fill=%22%23f08a45%22 stroke=%22%23b5521f%22 stroke-width=%223%22/%3E%3Cpath d=%22M796 446 h12%22 stroke=%22%23ffd2a0%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Crect x=%22720%22 y=%22520%22 width=%22176%22 height=%22130%22 rx=%2222%22 fill=%22url(%23metal)%22 stroke=%22%238790a0%22 stroke-width=%223%22/%3E%3Crect x=%22708%22 y=%22506%22 width=%22200%22 height=%2222%22 rx=%228%22 fill=%22%238a93a3%22/%3E%3Crect x=%22770%22 y=%22490%22 width=%2216%22 height=%2218%22 rx=%223%22 fill=%22%2359606e%22/%3E%3Crect x=%22762%22 y=%22556%22 width=%2292%22 height=%2244%22 rx=%228%22 fill=%22%231d2230%22 stroke=%22%233a404d%22 stroke-width=%223%22/%3E%3Ctext x=%22808%22 y=%22586%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2220%22 fill=%22%237dffb0%22%3E27,9%C2%B0%3C/text%3E%3Cg fill=%22%23fff%22 opacity=%22.6%22%3E%3Ccircle cx=%22790%22 cy=%22420%22 r=%228%22/%3E%3Ccircle cx=%22806%22 cy=%22398%22 r=%2211%22/%3E%3Ccircle cx=%22822%22 cy=%22372%22 r=%2214%22/%3E%3C/g%3E%3C/g%3E%3C%21-- STUDENT B (boy, points at display) --%3E%3Cg%3E%3Crect x=%22995%22 y=%22350%22 width=%2230%22 height=%2240%22 rx=%2210%22 fill=%22%239a6244%22/%3E%3Cpath d=%22M890 660 L900 470 Q910 395 1010 385 Q1110 395 1120 470 L1130 660 Z%22 fill=%22%23ffffff%22 stroke=%22%23d3dbe6%22 stroke-width=%223%22/%3E%3Cpath d=%22M984 390 L1010 448 L1036 390 Z%22 fill=%22%23ff8a4c%22/%3E%3Cpath d=%22M984 390 L962 456 L1010 448 M1036 390 L1058 456 L1010 448%22 fill=%22none%22 stroke=%22%23d3dbe6%22 stroke-width=%223%22/%3E%3Cellipse cx=%221010%22 cy=%22310%22 rx=%2246%22 ry=%2256%22 fill=%22%23a8704f%22/%3E%3Cg fill=%22%231f1a1d%22%3E%3Ccircle cx=%22972%22 cy=%22272%22 r=%2222%22/%3E%3Ccircle cx=%221000%22 cy=%22256%22 r=%2224%22/%3E%3Ccircle cx=%221030%22 cy=%22258%22 r=%2223%22/%3E%3Ccircle cx=%221054%22 cy=%22280%22 r=%2220%22/%3E%3Ccircle cx=%22966%22 cy=%22300%22 r=%2214%22/%3E%3Ccircle cx=%221058%22 cy=%22304%22 r=%2213%22/%3E%3C/g%3E%3Crect x=%22970%22 y=%22300%22 width=%2236%22 height=%2224%22 rx=%2210%22 fill=%22%23bfe8ff%22 fill-opacity=%22.7%22 stroke=%22%232f6fa0%22 stroke-width=%223.5%22/%3E%3Crect x=%221016%22 y=%22300%22 width=%2236%22 height=%2224%22 rx=%2210%22 fill=%22%23bfe8ff%22 fill-opacity=%22.7%22 stroke=%22%232f6fa0%22 stroke-width=%223.5%22/%3E%3Cpath d=%22M964 310 h6 M1052 310 h8 M1006 312 h10%22 stroke=%22%232f6fa0%22 stroke-width=%223.5%22/%3E%3Cellipse cx=%22988%22 cy=%22312%22 rx=%225%22 ry=%227%22 fill=%22%231f1a1d%22/%3E%3Cellipse cx=%221032%22 cy=%22312%22 rx=%225%22 ry=%227%22 fill=%22%231f1a1d%22/%3E%3Ccircle cx=%22990%22 cy=%22309%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%221034%22 cy=%22309%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Cellipse cx=%221010%22 cy=%22346%22 rx=%2213%22 ry=%229%22 fill=%22%236e2f24%22/%3E%3Cpath d=%22M1000 343 h20%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Cpath d=%22M925 445 Q900 520 880 580%22 stroke=%22%23d3dbe6%22 stroke-width=%2250%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M925 445 Q900 520 880 580%22 stroke=%22%23fff%22 stroke-width=%2244%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22872%22 cy=%22596%22 r=%2217%22 fill=%22%23a8704f%22/%3E%3Cpath d=%22M866 584 l-16 -14%22 stroke=%22%23a8704f%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M1096 450 Q1120 540 1080 610%22 stroke=%22%23d3dbe6%22 stroke-width=%2250%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M1096 450 Q1120 540 1080 610%22 stroke=%22%23fff%22 stroke-width=%2244%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C%21-- STUDENT C (notebook) --%3E%3Cg%3E%3Cpath d=%22M1220 270 q-60 0 -66 70 q-4 60 20 80 l20 -40 q-6 -60 26 -80 q32 20 26 80 l20 40 q24 -20 20 -80 q-6 -70 -66 -70z%22 fill=%22%23d8642d%22/%3E%3Crect x=%221205%22 y=%22370%22 width=%2230%22 height=%2240%22 rx=%2210%22 fill=%22%23f6d3b5%22/%3E%3Cpath d=%22M1110 660 L1120 485 Q1130 410 1220 402 Q1310 410 1320 485 L1330 660 Z%22 fill=%22%23ffffff%22 stroke=%22%23d3dbe6%22 stroke-width=%223%22/%3E%3Cpath d=%22M1196 406 L1220 460 L1244 406 Z%22 fill=%22%236c7cf0%22/%3E%3Cellipse cx=%221220%22 cy=%22330%22 rx=%2244%22 ry=%2252%22 fill=%22%23f8dcc2%22/%3E%3Cpath d=%22M1176 320 q4 -54 46 -56 q42 2 42 54 q-30 -30 -46 -12 q-20 -16 -42 14z%22 fill=%22%23d8642d%22/%3E%3Cellipse cx=%221203%22 cy=%22338%22 rx=%225%22 ry=%227%22 fill=%22%232a2330%22/%3E%3Cellipse cx=%221239%22 cy=%22338%22 rx=%225%22 ry=%227%22 fill=%22%232a2330%22/%3E%3Ccircle cx=%221205%22 cy=%22335%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%221241%22 cy=%22335%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Cg fill=%22%23c96a3f%22 opacity=%22.55%22%3E%3Ccircle cx=%221196%22 cy=%22352%22 r=%222%22/%3E%3Ccircle cx=%221204%22 cy=%22356%22 r=%222%22/%3E%3Ccircle cx=%221238%22 cy=%22356%22 r=%222%22/%3E%3Ccircle cx=%221246%22 cy=%22352%22 r=%222%22/%3E%3C/g%3E%3Cpath d=%22M1208 362 q12 9 24 0%22 stroke=%22%23b5533c%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Crect x=%221180%22 y=%22292%22 width=%2234%22 height=%2220%22 rx=%229%22 fill=%22%23ffe9a8%22 fill-opacity=%22.85%22 stroke=%22%23d99a1e%22 stroke-width=%223%22/%3E%3Crect x=%221226%22 y=%22292%22 width=%2234%22 height=%2220%22 rx=%229%22 fill=%22%23ffe9a8%22 fill-opacity=%22.85%22 stroke=%22%23d99a1e%22 stroke-width=%223%22/%3E%3Cpath d=%22M1140 480 Q1130 540 1160 560%22 stroke=%22%23d3dbe6%22 stroke-width=%2248%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M1140 480 Q1130 540 1160 560%22 stroke=%22%23fff%22 stroke-width=%2242%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M1300 480 Q1310 540 1280 560%22 stroke=%22%23d3dbe6%22 stroke-width=%2248%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M1300 480 Q1310 540 1280 560%22 stroke=%22%23fff%22 stroke-width=%2242%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate(-6 1220 560)%22%3E%3Crect x=%221140%22 y=%22520%22 width=%22160%22 height=%2296%22 rx=%226%22 fill=%22%233d6fd1%22/%3E%3Crect x=%221146%22 y=%22524%22 width=%2272%22 height=%2288%22 rx=%223%22 fill=%22%23fff%22/%3E%3Crect x=%221222%22 y=%22524%22 width=%2272%22 height=%2288%22 rx=%223%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%23b8c8e8%22 stroke-width=%222%22%3E%3Cline x1=%221152%22 y1=%22544%22 x2=%221212%22 y2=%22544%22/%3E%3Cline x1=%221152%22 y1=%22560%22 x2=%221212%22 y2=%22560%22/%3E%3Cline x1=%221152%22 y1=%22576%22 x2=%221212%22 y2=%22576%22/%3E%3Cline x1=%221228%22 y1=%22544%22 x2=%221288%22 y2=%22544%22/%3E%3Cline x1=%221228%22 y1=%22560%22 x2=%221288%22 y2=%22560%22/%3E%3C/g%3E%3Cpath d=%22M1154 542 q8 -6 14 0 t14 0 M1230 558 q10 -8 20 0 t18 0%22 stroke=%22%232f4fb0%22 stroke-width=%222.5%22 fill=%22none%22/%3E%3C/g%3E%3Ccircle cx=%221160%22 cy=%22566%22 r=%2215%22 fill=%22%23f8dcc2%22/%3E%3Ccircle cx=%221282%22 cy=%22566%22 r=%2215%22 fill=%22%23f8dcc2%22/%3E%3Cpath d=%22M1276 560 l40 -40%22 stroke=%22%23ffcc33%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C%21-- table --%3E%3Crect x=%220%22 y=%22640%22 width=%221600%22 height=%2230%22 fill=%22url(%23wood)%22/%3E%3Crect x=%220%22 y=%22670%22 width=%221600%22 height=%22230%22 fill=%22%237fb0d4%22/%3E%3Cg stroke=%22%236a9bc0%22 stroke-width=%224%22 fill=%22none%22%3E%3Crect x=%2240%22 y=%22700%22 width=%22340%22 height=%22170%22 rx=%228%22/%3E%3Crect x=%22420%22 y=%22700%22 width=%22340%22 height=%22170%22 rx=%228%22/%3E%3Crect x=%22800%22 y=%22700%22 width=%22340%22 height=%22170%22 rx=%228%22/%3E%3Crect x=%221180%22 y=%22700%22 width=%22380%22 height=%22170%22 rx=%228%22/%3E%3C/g%3E%3Cg fill=%22%23e9f3fb%22%3E%3Crect x=%22190%22 y=%22770%22 width=%2240%22 height=%2210%22 rx=%225%22/%3E%3Crect x=%22570%22 y=%22770%22 width=%2240%22 height=%2210%22 rx=%225%22/%3E%3Crect x=%22950%22 y=%22770%22 width=%2240%22 height=%2210%22 rx=%225%22/%3E%3Crect x=%221350%22 y=%22770%22 width=%2240%22 height=%2210%22 rx=%225%22/%3E%3C/g%3E%3C%21-- sparkles --%3E%3Cg opacity=%22.85%22%3E%3Cuse href=%22%23spark%22 transform=%22translate(860 400) scale(.9)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(740 380) scale(.6)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(880 470) scale(.5)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(600 210) scale(.7)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(1130 230) scale(.6)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(480 120) scale(.5)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(1240 160) scale(.8)%22/%3E%3Cuse href=%22%23spark%22 transform=%22translate(690 560) scale(.45)%22/%3E%3C/g%3E%3C/svg%3E ") center/cover no-repeat}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,250,242,.38),rgba(255,250,242,.58))}
+.dust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(255,190,90,.7);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+select option{background:#fff;color:#1c1e29}
+</style>
+<div class="bgimg" id="bgimg" aria-hidden="true"></div><div class="dust" id="dust" aria-hidden="true"></div>
+
+<style>
+.mast{background:linear-gradient(90deg,rgba(255,138,76,.92),rgba(226,83,28,.75));color:#fff;box-shadow:0 2px 20px rgba(255,120,60,.35)}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding-block:12px}
+.logo{font:800 clamp(20px,3vw,26px)/1 Unbounded,sans-serif}
+.mast .sub{font-weight:700;opacity:.92;font-size:14px}
+.steps{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-weight:700;font-size:14px;color:var(--mut)}
+.chip .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coldbg);color:var(--ink);font-weight:800;flex:none}
+.chip[data-st=done] .n{background:var(--ok);color:#fff}
+.chip[aria-current=step]{border-color:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold),0 0 18px rgba(255,210,122,.35)}
+@media(max-width:700px){.chip .t{display:none}.chip[aria-current=step] .t{display:inline}}
+</style>
+<header class="mast"><div class="wrap">
+  <div class="logo">Термолабораторія</div>
+  <div class="sub">Лабораторна робота № 4 · Фізика, 8 клас</div>
+  <a href="index.html" style="margin-left:auto;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 14px">← Усі лабораторні</a>
+</div></header>
+<nav class="steps" aria-label="Кроки роботи"><div class="wrap" id="chips"></div></nav>
+
+<style>
+main{padding-block:18px 50px}
+.step>h2{text-shadow:0 0 14px #fff,0 0 6px #fff,0 0 2px #fff}
+.step>p.small{display:inline-block;background:rgba(255,255,255,.85);padding:3px 12px;border-radius:10px}
+.step[hidden]{display:none}
+.kick{display:inline-block;background:rgba(255,255,255,.85);padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;color:var(--hot);margin:0 0 6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+.hero h1 b{color:var(--hot)}
+.hero>div:first-child{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:24px;padding:22px 24px;box-shadow:0 10px 34px rgba(90,60,20,.12)}
+.heroart{background:rgba(255,255,255,.55);border:1.5px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:10px;box-shadow:0 0 60px rgba(255,150,70,.18)}
+.heroart img{display:block;width:100%;height:auto;border-radius:16px;aspect-ratio:16/9;object-fit:cover}
+.id{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) minmax(0,1fr);gap:10px}
+.id label{font-size:13px;font-weight:700;color:var(--mut)}
+@media(max-width:600px){.id{grid-template-columns:1fr}}
+.meta p{margin:.4em 0}.meta b{color:var(--hot)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--line)}
+</style>
+<main class="wrap">
+
+<section class="step" data-step="0">
+  <div class="hero">
+    <div>
+      <p class="kick">Лабораторна робота № 4</p>
+      <h1>Скільки тепла <b>ховає</b> метал?</h1>
+      <p style="font-size:17px">Розжарений мідний кубик падає в холодну воду. Вода нагрівається, метал остигає — і за цим обміном теплом можна обчислити питому теплоємність металу. Симулятор калориметра вбудовано просто в цю сторінку.</p>
+    </div>
+    <div class="heroart"><img id="heroImg" alt="Мультяшна ілюстрація: троє восьмикласників у шкільній фізичній лабораторії опускають гарячий мідний кубик у калориметр" width="1600" height="900"></div>
+  </div>
+  <div class="card">
+    <div class="id">
+      <div><label for="f_class">Клас</label><input type="text" id="f_class" data-save placeholder="8-А"></div>
+      <div><label for="f_name">Прізвище та ім’я</label><input type="text" id="f_name" data-save placeholder="Прізвище Ім’я"></div>
+      <div><label for="f_date">Дата</label><input type="date" id="f_date" data-save></div>
+    </div>
+  </div>
+  <div class="card meta">
+    <p><b>Тема.</b> Визначення питомих теплоємностей речовин.</p>
+    <p><b>Мета:</b> визначити питому теплоємність деяких речовин у твердому стані.</p>
+    <p><b>Обладнання:</b> інтерактивна симуляція (мірний циліндр; калориметр; термометр; ваги; металеві кубики; вода).</p>
+    <p class="small mut">Усе, що ви вводите, автоматично зберігається в цьому браузері. Можна закрити сторінку й продовжити пізніше на тому самому пристрої.</p>
+  </div>
+  <div class="pager"><span></span><button class="btn hot" data-go="1">Почати: Підготовка →</button></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.opts{display:grid;gap:6px;margin:8px 0}.opts label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--field)}
+.opts label:has(input:checked){border-color:var(--cold);background:var(--coldbg)}
+.opts input{width:18px;height:18px;flex:none;accent-color:var(--cold)}
+.inl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.inl input{max-width:160px}
+.big-fm{font-size:22px;padding:12px;text-align:center;background:var(--hotbg);border-radius:14px;margin:10px 0;overflow-x:auto}
+</style>
+<section class="step" data-step="1" hidden>
+  <p class="kick">Крок 1</p>
+  <h2>Теорія та підготовка до експерименту</h2>
+  <div class="two">
+    <div class="card">
+      <span class="tag">Теоретичні відомості</span>
+      <p>Для визначення питомої теплоємності речовини в твердому стані можна скористатися таким методом. Тіло нагрівають, а потім опускають у калориметр із холодною водою. Відбувається теплообмін, у якому беруть участь чотири тіла: тверде тіло віддає енергію, одержують енергію вода, калориметр, термометр. Оскільки термометр і калориметр порівняно з водою одержують незначну кількість теплоти, можемо вважати, що кількість теплоти, відданої твердим тілом, дорівнює кількості теплоти, одержаної холодною водою: <span class="fm">Q<sub>тіла</sub> = Q<sub>води</sub></span>.</p>
+      <p>Отже, <span class="fm">c<sub>тіла</sub>m<sub>тіла</sub>(t<sub>тіла</sub> − t) = c<sub>води</sub>m<sub>води</sub>(t − t<sub>води</sub>)</span></p>
+      <div class="big-fm"><span class="fm">c<sub>тіла</sub> = <span class="frac"><span>c<sub>води</sub>m<sub>води</sub>(t − t<sub>води</sub>)</span><span>m<sub>тіла</sub>(t<sub>тіла</sub> − t)</span></span></span></div>
+      <p class="small">де <i>c</i><sub>тіла</sub>, <i>c</i><sub>води</sub> – питомі теплоємності речовини, з якої складається тіло, та води; <i>m</i><sub>тіла</sub>, <i>m</i><sub>води</sub> – маси тіла й води; <i>t</i><sub>тіла</sub> і <i>t</i><sub>води</sub> – температури тіла й води на початку досліду; <i>t</i> – температура тіла й води після встановлення теплової рівноваги.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Підготовка</span>
+      <p class="small mut">а) Уважно прочитайте теоретичні відомості. Далі перевірте себе:</p>
+      <h3>б) Що характеризує питома теплоємність речовини?</h3>
+      <div class="opts" id="p1">
+        <label><input type="radio" name="p1" value="a" data-save> <span>кількість теплоти, яку треба передати 1 кг речовини, щоб нагріти її на 1 °C</span></label>
+        <label><input type="radio" name="p1" value="b" data-save> <span>кількість теплоти, потрібну, щоб розплавити 1 кг речовини</span></label>
+        <label><input type="radio" name="p1" value="c" data-save> <span>температуру, за якої речовина починає нагріватися</span></label>
+      </div>
+      <h3 style="margin-top:14px">Одиниця питомої теплоємності</h3>
+      <div class="opts" id="p2">
+        <label><input type="radio" name="p2" value="a" data-save> <span>Дж/кг</span></label>
+        <label><input type="radio" name="p2" value="b" data-save> <span>Дж/(кг·°C)</span></label>
+        <label><input type="radio" name="p2" value="c" data-save> <span>Вт/(м·°C)</span></label>
+      </div>
+      <h3 style="margin-top:14px">в) Чому дорівнює питома теплоємність води?</h3>
+      <div class="inl"><span class="fm">c<sub>води</sub> =</span><input id="p3" data-save inputmode="decimal" aria-label="Питома теплоємність води"><span>Дж/(кг·°C)</span></div>
+      <div class="fb" id="fbPrep"></div>
+    </div>
+  </div>
+  <div class="pager"><button class="btn" data-go="0">← Титул</button><button class="btn hot" data-go="2">Далі: Експеримент →</button></div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.lab{scroll-margin-top:70px}
+.lab .right{display:grid;gap:14px}
+.tcard{margin:0}
+.tcard .dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tcard .dh button{display:none}
+@media(min-width:901px){
+ .lab{height:calc(100vh - 76px);height:calc(100dvh - 76px);min-height:480px;align-items:stretch}
+ .lab .left{display:flex;flex-direction:column;min-height:0;height:100%}
+ .lab .left .scene{flex:1 1 auto;min-height:0;display:flex;align-items:center}
+ .lab .left .scene svg{width:100%;height:100%}
+ .lab .left .chart{flex:none}
+ .lab .left .chart svg{height:96px}
+ .lab .right{display:flex;flex-direction:column;gap:14px;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 16px 0;scrollbar-width:thin}
+ .lab .right>*{flex:none}
+ .lab .right .pane-hint{position:sticky;top:0;z-index:2}
+}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.lab .left{position:static}
+ .tcard{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:18px 18px 0 0;margin:0;max-height:56px;overflow:hidden;padding:10px 14px;box-shadow:0 -8px 30px rgba(40,30,10,.25);background:rgba(255,255,255,.97);transition:max-height .25s}
+ .tcard.open{max-height:52vh;overflow:auto}
+ .tcard .dh button{display:inline-flex}
+ .tcard .dh .tag{margin:0}
+ section[data-step="2"]{padding-bottom:70px}}
+table.t.tt{min-width:0}
+.tt td input,.tt td select{min-width:64px}
+.tt th:first-child,.tt td:first-child{text-align:left;width:44%;font-weight:600;font-size:13px;line-height:1.3}
+.tt th.cur,.tt td.cur{background:rgba(245,179,53,.18)}
+.tt thead th.cur{background:var(--gold);color:#1a1405}
+section[data-step="2"]>.pager{display:none}
+@media(max-width:600px){
+ .tt th,.tt td{padding:4px 3px}
+ .tt th:first-child,.tt td:first-child{width:36%;font-size:12px}
+ .tt td input,.tt td select{min-width:0;padding:4px 2px;font-size:15px}
+ .tt thead th{font-size:12px}
+ .afb{gap:6px}.afb button{font-size:12.5px;min-height:58px;padding:6px 4px;line-height:1.2;text-align:center}
+ .pager .btn,.row .btn{white-space:nowrap;font-size:15px;padding:8px 14px}
+ .pager{flex-wrap:wrap}
+}
+.scene{background:linear-gradient(#eaf1f7,#d9e3ec);border-radius:20px;overflow:hidden;border:1.5px solid var(--line)}
+.scene svg{display:block;width:100%;height:auto}
+.trials{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.trials button{min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer}
+.trials button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.trials button.done::after{content:" ✓";color:var(--ok)}
+.panel{background:var(--paper);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.ptabs{display:grid;grid-template-columns:1fr 1fr}
+.ptabs span{padding:10px;text-align:center;font-weight:800;font-size:13px;background:rgba(0,0,0,.04);color:var(--mut);border-bottom:1.5px solid var(--line)}
+.ptabs span.on{background:transparent;color:var(--ink);border-bottom-color:var(--hot);box-shadow:inset 0 -3px 0 var(--hot)}
+.pbody{padding:14px 16px;display:grid;gap:12px}
+.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.ctl .rr{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:center}
+.ctl input[type=range]{width:100%;accent-color:var(--hot);min-height:32px}
+.ctl input[type=number]{min-height:40px;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);width:100%}
+.status{border-radius:14px;padding:10px 14px;font-weight:700;background:var(--coldbg)}
+.status.ok{background:var(--okbg);color:var(--ok)}
+.ins ol{margin:6px 0;padding-left:1.3em}.ins li{padding:3px 6px;border-radius:8px;margin:2px 0}.ins li.now{background:var(--hotbg);box-shadow:inset 3px 0 0 var(--hot);font-weight:700}
+.chart{margin-top:10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px}
+.chart svg{display:block;width:100%;height:120px}
+</style>
+<section class="step" data-step="2" hidden>
+  <p class="kick">Крок 2 · Експеримент</p>
+  <h2>Калориметр: нагрійте, опустіть, виміряйте</h2>
+  <p class="mut small" style="margin-top:-4px">Установка і таблиця перед очима одночасно. Результати вимірювань відразу заносьте до таблиці: вона сама не заповнюється. На телефоні таблиця відкривається кнопкою внизу екрана.</p>
+  <div class="lab" id="lab">
+    <div class="left">
+      <div class="trials" id="trials" role="group" aria-label="Номер досліду"></div>
+      <div class="scene"><svg id="scene" viewBox="0 0 800 430" role="img" aria-label="Симулятор: ваги зі склянкою і металевим кубиком, калориметр з водою і цифровим термометром">
+        <defs>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffae4f" stop-opacity=".95"/><stop offset=".55" stop-color="#ff7d2e" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="calb" x1="0" x2="1"><stop offset="0" stop-color="#9ea6b4"/><stop offset=".45" stop-color="#e3e7ee"/><stop offset="1" stop-color="#8c94a2"/></linearGradient>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+          <clipPath id="innerClip"><rect x="502" y="196" width="196" height="172" rx="10"/></clipPath>
+        </defs>
+        <rect x="0" y="384" width="800" height="46" fill="#b9c4cf"/><rect x="0" y="384" width="800" height="5" fill="#a3afbc"/>
+        <!-- scale -->
+        <rect x="60" y="334" width="290" height="52" rx="12" fill="#596274"/><rect x="70" y="326" width="270" height="12" rx="5" fill="#7b8597"/>
+        <rect x="82" y="346" width="100" height="28" rx="5" fill="#1d2230"/><text id="dSolidT" x="132" y="366" text-anchor="middle" font-family="monospace" font-size="17" fill="#ff9d5c">200°C</text>
+        <rect x="230" y="346" width="100" height="28" rx="5" fill="#1d2230"/><text id="dSolidM" x="280" y="366" text-anchor="middle" font-family="monospace" font-size="17" fill="#7dffb0">50,0 г</text>
+        <text x="132" y="342" text-anchor="middle" font-size="9" font-family="Manrope,sans-serif" fill="#dfe4ec">ТЕМПЕРАТУРА</text><text x="280" y="342" text-anchor="middle" font-size="9" font-family="Manrope,sans-serif" fill="#dfe4ec">МАСА</text>
+        <!-- beaker -->
+        <path d="M128 180 h144 v140 q0 8 -8 8 h-128 q-8 0 -8 -8 z" fill="#ffffff" fill-opacity=".35" stroke="#8796a8" stroke-width="2.5"/>
+        <g stroke="#8796a8" stroke-width="1.5" font-family="Manrope,sans-serif" font-size="9" fill="#6a7889"><line x1="236" y1="214" x2="264" y2="214"/><line x1="236" y1="250" x2="264" y2="250"/><line x1="236" y1="286" x2="264" y2="286"/><text x="240" y="210" stroke="none">300 мл</text><text x="240" y="246" stroke="none">200 мл</text><text x="240" y="282" stroke="none">100 мл</text></g>
+        <!-- calorimeter -->
+        <rect x="470" y="168" width="260" height="214" rx="24" fill="url(#calb)" stroke="#7d8594" stroke-width="2"/>
+        <rect x="498" y="192" width="204" height="180" rx="12" fill="#f4f8fc" stroke="#9aa5b4" stroke-width="2"/>
+        <g clip-path="url(#innerClip)"><rect id="water" x="500" y="270" width="200" height="100" fill="#4ea4e6" fill-opacity=".75"/><rect id="waterTop" x="500" y="270" width="200" height="4" fill="#bfe3ff"/></g>
+        <g stroke="#8796a8" stroke-width="1.2" font-family="Manrope,sans-serif" font-size="9" fill="#6a7889"><line x1="506" y1="236" x2="522" y2="236"/><line x1="506" y1="270" x2="522" y2="270"/><line x1="506" y1="304" x2="522" y2="304"/><line x1="506" y1="338" x2="522" y2="338"/><text x="526" y="239" stroke="none">200</text><text x="526" y="273" stroke="none">150</text><text x="526" y="307" stroke="none">100</text><text x="526" y="341" stroke="none">50 мл</text></g>
+        <rect x="498" y="192" width="204" height="180" rx="12" fill="url(#glass)"/>
+        <g id="stirrer"><line x1="650" y1="60" x2="650" y2="352" stroke="#5d6676" stroke-width="5"/><rect x="630" y="346" width="40" height="10" rx="3" fill="#5d6676"/><rect x="641" y="50" width="18" height="20" rx="4" fill="#3c4352"/></g>
+        <g id="lid"><rect x="480" y="148" width="240" height="22" rx="8" fill="#848c9b"/>
+          <line x1="580" y1="148" x2="580" y2="300" stroke="#3a404d" stroke-width="4"/>
+          <rect x="525" y="86" width="110" height="46" rx="8" fill="#1d2230" stroke="#3a404d" stroke-width="3"/><text id="dCalT" x="580" y="116" text-anchor="middle" font-family="monospace" font-size="20" fill="#7dffb0">20,00°C</text>
+          <line x1="580" y1="132" x2="580" y2="148" stroke="#3a404d" stroke-width="5"/></g>
+        <rect x="555" y="394" width="90" height="24" rx="5" fill="#1d2230"/><text id="dWaterM" x="600" y="411" text-anchor="middle" font-family="monospace" font-size="13" fill="#7dc8ff">100 г</text>
+        <!-- cube -->
+        <g id="cube"><circle id="cglow" cx="0" cy="0" r="60" fill="url(#glow)"/><rect id="cbox" x="-20" y="-20" width="40" height="40" rx="4" fill="#d9773f" stroke="#a04a1d" stroke-width="2.5"/><text id="clabel" x="0" y="5" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="#fff">Cu</text></g>
+        <text id="clock" x="790" y="24" text-anchor="end" font-family="Manrope,sans-serif" font-weight="700" font-size="14" fill="#4a5466"></text>
+      </svg></div>
+      <div class="chart"><div class="small mut" style="display:flex;gap:14px;flex-wrap:wrap"><b style="color:var(--ink)">Температура з часом</b><span style="color:var(--hot)">● тіло</span><span style="color:var(--cold)">● вода</span></div><svg id="tchart" aria-label="Графік температури тіла і води з часом"></svg></div>
+    </div>
+    <div class="right">
+      <div class="panel">
+        <div class="ptabs"><span id="tabS" class="on">1 · Тверде тіло (SOLIDS)</span><span id="tabW">2 · Вода (LIQUIDS)</span></div>
+        <div class="pbody">
+          <div id="paneS" class="ctl" style="display:grid;gap:10px">
+            <div><label for="sMetal">Речовина</label><select id="sMetal"><option value="cu">Мідь — Copper, Cu</option><option value="fe">Залізо — Iron, Fe</option><option value="al">Алюміній — Aluminum, Al</option></select></div>
+            <div><label for="sMr">Маса тіла, г</label><div class="rr"><input type="range" id="sMr" min="10" max="100" step="0.5" value="25"><input type="number" id="sM" min="10" max="100" step="0.5" value="25" aria-label="Маса тіла, г"></div></div>
+            <div><label for="sTr">Початкова температура тіла, °C</label><div class="rr"><input type="range" id="sTr" min="50" max="300" step="1" value="120"><input type="number" id="sT" min="50" max="300" step="1" value="120" aria-label="Температура тіла"></div></div>
+          </div>
+          <div id="paneW" class="ctl" style="display:none;gap:10px">
+            <div><label>Речовина</label><div class="status" style="background:var(--coldbg)">Вода — Water, H₂O</div></div>
+            <div><label for="wMr">Маса води, г</label><div class="rr"><input type="range" id="wMr" min="50" max="200" step="1" value="70"><input type="number" id="wM" min="50" max="200" step="1" value="70" aria-label="Маса води, г"></div></div>
+            <div><label for="wTr">Початкова температура води, °C</label><div class="rr"><input type="range" id="wTr" min="5" max="40" step="0.5" value="30"><input type="number" id="wT" min="5" max="40" step="0.5" value="30" aria-label="Температура води"></div></div>
+          </div>
+          <div class="row"><button class="btn" id="bBack" hidden>← Назад</button><button class="btn cold" id="bNext">Далі (Next) →</button><button class="btn hot" id="bStart" hidden>Старт (Start)</button><button class="btn" id="bReset">↻ Скинути (Reset)</button></div>
+          <div class="status" id="status">Налаштуйте тверде тіло і натисніть «Далі».</div>
+        </div>
+      </div>
+      <div class="card tcard" id="tcard"><div class="dh"><span class="tag">Таблиця</span><button type="button" class="btn" id="bDrawer" aria-expanded="false">Відкрити таблицю ▲</button></div>
+        <h3 style="margin-top:6px">Результати вимірювань і обчислень</h3><p class="small mut">Масу записуйте в кілограмах (наприклад, 250 г = 0,25 кг). Десяткові дроби — через кому. Підсвічено стовпчик досліду, який ви зараз виконуєте.</p><div class="tslot" id="slot2"></div></div>
+      <div class="card ins">
+        <span class="tag">Інструкція</span>
+        <ol id="insList">
+          <li>Для твердого тіла, що знаходиться у склянці, за допомогою повзунків налаштуйте параметри та результати занесіть до таблиці: речовина — <b>мідь (Copper, Cu)</b>; маса тіла — <b>50 г</b>; початкова температура тіла — <b>200 °C</b>. Натисніть «Далі (Next)».</li>
+          <li>Для води, що знаходиться в калориметрі, за допомогою повзунків налаштуйте параметри та результати занесіть до таблиці: маса води — <b>100 г</b>; початкова температура води — <b>20 °C</b>. Натисніть «Далі (Next)».</li>
+          <li>Натисніть «Старт (Start)». Після цього мідний кубик опускають в калориметр з водою та перемішують, допоки не встановиться теплова рівновага. Визначте кінцеву температуру води і тіла <i>t</i> та результат занесіть до таблиці.</li>
+          <li>Натисніть «Скинути (Reset)» та повторіть дії, описані в пунктах 1–3, ще для заліза (Iron, Fe) та алюмінію (Aluminum, Al), довільно задаючи температуру, масу твердих тіл та масу води.</li>
+        </ol>
+      </div>
+      <p class="small mut" style="margin:0">Симулятор відтворює калориметр Pearson з інструкції. Оригінал (працює лише на комп’ютерах): <a href="https://media.pearsoncmg.com/bc/bc_0media_chem/chem_sim/calorimetry/Calor.php" target="_blank" rel="noopener">media.pearsoncmg.com/…/Calor.php</a></p>
+      <div class="row" style="justify-content:space-between"><button class="btn" data-go="1">← Підготовка</button><button class="btn hot" data-go="3">Далі: Опрацювання →</button></div>
+    </div>
+  </div>
+  <div class="pager"><button class="btn" data-go="1">← Підготовка</button><button class="btn hot" data-go="3">Далі: Опрацювання →</button></div>
+</section>
+
+<style>
+table.t{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+.t th,.t td{border:1.5px solid var(--line);padding:6px;text-align:center;vertical-align:middle}
+.t th{background:rgba(0,0,0,.04);font-weight:700;font-size:12.5px;line-height:1.3}
+.t th i{font-family:"Times New Roman",serif;font-size:15px}
+.t td input,.t td select{min-height:40px;text-align:center;padding:4px 6px;border-radius:8px}
+.t td.cw{font-weight:800;font-size:16px;background:var(--coldbg)}
+.t td.res{background:var(--hotbg)}
+.t input.ok,.t select.ok{border-color:var(--ok);background:var(--okbg)}.t input.bad,.t select.bad{border-color:var(--bad);background:var(--badbg)}
+.af{margin-top:8px}
+.afb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.afb button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;position:relative}
+.afb button svg{width:22px;height:22px}
+.afb button[aria-selected=true]{border-color:var(--hot);background:var(--hotbg);color:var(--hot)}
+.afb button.has::after{content:"";position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.pane{margin-top:10px}.pane[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tools button{min-height:40px;min-width:40px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.tools button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tools .sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.tools .sep{width:1px;background:var(--line);margin:0 4px}
+.pad{max-width:820px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff linear-gradient(#e4ecf5 1px,transparent 1px) 0 0/22px 22px,#fff linear-gradient(90deg,#e4ecf5 1px,transparent 1px) 0 0/22px 22px;background-color:#fff;touch-action:none}
+.pad canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;cursor:crosshair}
+.ph{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}
+.ph label.btn{display:inline-flex;align-items:center;gap:8px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.thumbs figure{margin:0;width:150px;display:grid;gap:4px}.thumbs img{width:150px;height:110px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line)}
+.thumbs button{min-height:34px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.ctabs button{min-height:40px;padding:4px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-weight:800;cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.hint{background:var(--coldbg);border-radius:12px;padding:10px 14px;margin-top:10px;overflow-x:auto}
+</style>
+<section class="step" data-step="3" hidden>
+  <p class="kick">Крок 3</p>
+  <h2>Опрацювання результатів експерименту</h2>
+  <div class="card">
+    <p>Закінчіть заповнення таблиці, обчисливши для кожного досліду питому теплоємність металу, з якого виготовлене тіло:</p>
+    <div class="big-fm"><span class="fm">c<sub>тіла</sub> = <span class="frac"><span>c<sub>води</sub>m<sub>води</sub>(t − t<sub>води</sub>)</span><span>m<sub>тіла</sub>(t<sub>тіла</sub> − t)</span></span></span></div>
+  </div>
+  <div class="card">
+    <span class="tag">Обчислення</span>
+    <h3>Запишіть обчислення для кожного досліду</h3>
+    <p class="small mut">Оберіть спосіб: надрукувати, написати рукою (пальцем, стилусом або мишею) чи прикріпити фото сторінки із зошита. Можна поєднувати.</p>
+    <div class="ctabs" role="tablist" id="ctabs"><button type="button" role="tab" data-c="c1" aria-selected="true">Дослід 1</button><button type="button" role="tab" data-c="c2" aria-selected="false">Дослід 2</button><button type="button" role="tab" data-c="c3" aria-selected="false">Дослід 3</button></div>
+    <div class="af" data-af="c1" data-ph="Дано: …&#10;Формула: …&#10;Обчислення: …"></div>
+    <div class="af" data-af="c2" data-ph="Дано: …&#10;Формула: …&#10;Обчислення: …" hidden></div>
+    <div class="af" data-af="c3" data-ph="Дано: …&#10;Формула: …&#10;Обчислення: …" hidden></div>
+  </div>
+  <div class="card"><span class="tag">Таблиця</span><h3>Впишіть c<sub>тіла</sub> у таблицю й перевірте</h3><div class="tslot" id="slot3"></div>
+    <div class="row" style="margin-top:12px"><button class="btn cold" id="bCheck">Перевірити таблицю</button></div><div class="fb" id="fbTbl"></div></div>
+  <div class="pager"><button class="btn" data-go="2">← Експеримент</button><button class="btn hot" data-go="4">Далі: Аналіз →</button></div>
+</section>
+
+<style>
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center}
+.bar .tr{display:grid;gap:3px}
+.bar .b{height:20px;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;min-width:fit-content}
+@media(max-width:560px){.bar{grid-template-columns:1fr}}
+</style>
+<section class="step" data-step="4" hidden>
+  <p class="kick">Крок 4</p>
+  <h2>Аналіз експерименту та його результатів</h2>
+  <div class="card">
+    <span class="tag">Ваші результати</span>
+    <h3>Отримане значення та табличне</h3>
+    <div class="bars" id="bars"></div>
+    <p class="small mut" style="margin-bottom:0">Табличні значення: мідь 400, залізо 460, алюміній 920 Дж/(кг·°C).</p>
+  </div>
+  <div class="card">
+    <span class="tag">Висновок</span>
+    <p>Проаналізуйте експеримент і його результати. Сформулюйте висновок, у якому зазначте: а) яку величину ви визначали; б) які результати отримали; в) які чинники вплинули на точність отриманих результатів.</p>
+    <div class="af" data-af="concl" data-ph="а) …&#10;б) …&#10;в) …"></div>
+  </div>
+  <div class="pager"><button class="btn" data-go="3">← Опрацювання</button><button class="btn hot" data-go="5">Далі: Запитання →</button></div>
+</section>
+
+<style>
+.gq{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.gq{grid-template-columns:1fr}}
+.gq svg{width:100%;height:auto;background:#fff;color:#222;border-radius:12px;border:1.5px solid var(--line)}
+</style>
+<section class="step" data-step="5" hidden>
+  <p class="kick">Крок 5</p>
+  <h2>Контрольні запитання</h2>
+  <div class="card"><span class="tag">1</span><h3>Які теплові втрати не враховані у даному методі визначення питомої теплоємності речовини?</h3><div class="af" data-af="q1" data-ph="Ваша відповідь…"></div></div>
+  <div class="card"><span class="tag">2</span><h3>На малюнку зображено графік залежності температури тіла від наданої йому кількості теплоти. Маса тіла 2 кг. Обчисліть питому теплоємність речовини.</h3>
+    <div class="gq">
+      <svg viewBox="0 0 260 210" role="img" aria-label="Графік: температура зростає від 40 °C при Q = 0 до 100 °C при Q = 60 кДж">
+        <g font-family="Manrope,sans-serif" font-size="11" fill="#333">
+          <line x1="40" y1="180" x2="245" y2="180" stroke="#222" stroke-width="1.5"/><path d="M245 180 l-7 -4 v8z" fill="#222"/>
+          <line x1="40" y1="180" x2="40" y2="12" stroke="#222" stroke-width="1.5"/><path d="M40 12 l-4 7 h8z" fill="#222"/>
+          <g stroke="#dfe6ee"><line x1="40" y1="140" x2="235" y2="140"/><line x1="40" y1="100" x2="235" y2="100"/><line x1="40" y1="60" x2="235" y2="60"/><line x1="90" y1="20" x2="90" y2="180"/><line x1="140" y1="20" x2="140" y2="180"/><line x1="190" y1="20" x2="190" y2="180"/></g>
+          <text x="32" y="144" text-anchor="end">40</text><text x="32" y="104" text-anchor="end">80</text><text x="32" y="64" text-anchor="end">120</text>
+          <text x="90" y="196" text-anchor="middle">20</text><text x="140" y="196" text-anchor="middle">40</text><text x="190" y="196" text-anchor="middle">60</text><text x="32" y="196" text-anchor="end">0</text>
+          <text x="46" y="20">t, °C</text><text x="250" y="206" text-anchor="end">Q, кДж</text>
+          <line x1="40" y1="140" x2="197.5" y2="77" stroke="#1a78c2" stroke-width="2.5"/>
+        </g>
+      </svg>
+      <div>
+        <div class="inl"><span class="fm">c =</span><input id="q2" data-save inputmode="decimal" aria-label="Питома теплоємність"><span>Дж/(кг·°C)</span><button class="btn" id="bQ2">Перевірити</button></div>
+        <div class="fb" id="fbQ2"></div>
+        <p class="small mut" style="margin:10px 0 0">Розв’язання (Дано, формула, обчислення):</p>
+        <div class="af" data-af="q2w" data-ph="Дано: …&#10;Розв’язання: …"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><span class="tag">3</span><h3>Нагріті сталеві деталі для гартування занурюють у воду або масло. В якій з цих рідин і чому деталь швидше охолоне?</h3>
+    <div class="opts" id="q3" style="max-width:420px"><label><input type="radio" name="q3" value="w" data-save> <span>У воді</span></label><label><input type="radio" name="q3" value="o" data-save> <span>У маслі</span></label></div>
+    <p class="small mut" style="margin:6px 0 0">Поясніть чому:</p>
+    <div class="af" data-af="q3w" data-ph="Ваше пояснення…"></div></div>
+  <div class="pager"><button class="btn" data-go="4">← Аналіз</button><button class="btn hot" data-go="6">Далі: Творче завдання →</button></div>
+</section>
+
+<section class="step" data-step="6" hidden>
+  <p class="kick">Крок 6</p>
+  <h2>Творче завдання і завдання «із зірочкою»</h2>
+  <div class="card"><span class="tag">Творче завдання</span><h3>Запропонуйте спосіб визначення питомої теплоємності рідини. Запишіть план експерименту.</h3><div class="af" data-af="creat" data-ph="Обладнання: …&#10;Хід роботи: …"></div></div>
+  <div class="card"><span class="tag">★ Із зірочкою</span><h3>Оцініть відносну похибку експерименту</h3>
+    <div class="big-fm"><span class="fm">ε = <span style="font-style:normal">|</span>1 − <span class="frac"><span>c<sub>вим</sub></span><span>c<sub>табл</sub></span></span><span style="font-style:normal">|</span> · 100%</span></div>
+    <p class="small"><i>c</i><sub>вим</sub> – отримане під час експерименту значення питомої теплоємності речовини, з якої виготовлено тіло; <i>c</i><sub>табл</sub> – табличне значення питомої теплоємності речовини.</p>
+    <div class="scroll"><table class="t" style="min-width:520px"><thead><tr><th>Дослід</th><th>Речовина</th><th><i>c</i><sub>вим</sub>, Дж/(кг·°C)</th><th><i>c</i><sub>табл</sub>, Дж/(кг·°C)</th><th>ε, %</th></tr></thead><tbody id="epsBody"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn cold" id="bEps">Перевірити ε</button></div><div class="fb" id="fbEps"></div>
+    <p class="small mut" style="margin:12px 0 0">Обчислення похибки:</p>
+    <div class="af" data-af="star" data-ph="ε₁ = …&#10;ε₂ = …&#10;ε₃ = …"></div>
+  </div>
+  <div class="pager"><button class="btn" data-go="5">← Запитання</button><button class="btn hot" data-go="7">Далі: Здати звіт →</button></div>
+</section>
+
+<style>
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--field);font-weight:600}
+.check li::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}
+.check li.ok::before{background:var(--ok);border-color:var(--ok)}
+.check li.ok{color:var(--mut)}
+.bigbtn{font-size:19px;min-height:60px;padding:12px 30px}
+.danger{border-color:var(--bad);color:var(--bad)}
+</style>
+<section class="step" data-step="7" hidden>
+  <p class="kick">Крок 7</p>
+  <h2>Здати звіт у PDF</h2>
+  <div class="two">
+    <div class="card"><span class="tag">Що вже готово</span><ul class="check" id="checklist"></ul></div>
+    <div class="card">
+      <span class="tag">PDF-звіт</span>
+      <p>У звіт потрапить усе: дані учня, тема й мета, таблиця, обчислення (текст, малюнки від руки, фото із зошита), висновок, відповіді на запитання.</p>
+      <button class="btn hot bigbtn" id="bPdf">Завантажити PDF-звіт</button>
+      <div class="fb" id="fbPdf"></div>
+      <p class="small mut">Після завантаження відкрийте завдання в Google Classroom → «Додати або створити» → «Файл» і прикріпіть PDF. Потім натисніть «Здати».</p>
+      <hr style="border:0;border-top:1.5px dashed var(--line);margin:16px 0">
+      <button class="btn danger" id="bWipe">Очистити всі записи</button>
+      <div id="wipeAsk" hidden style="margin-top:10px"><p class="small" style="font-weight:700;color:var(--bad)">Усі відповіді, малюнки й фото буде видалено з цього браузера. Продовжити?</p><div class="row"><button class="btn danger" id="bWipeYes">Так, очистити</button><button class="btn" id="bWipeNo">Скасувати</button></div></div>
+    </div>
+  </div>
+  <div class="pager"><button class="btn" data-go="6">← Творче завдання</button><span></span></div>
+</section>
+
+<div id="tblHome" hidden><div class="scroll"><table class="t tt" id="tbl">
+  <thead><tr><th>Величина</th><th data-n="1">Дослід 1</th><th data-n="2">Дослід 2</th><th data-n="3">Дослід 3</th></tr></thead>
+  <tbody id="tbody"></tbody></table></div></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='lab4-teploiemnist-v1',RKEY='lab4-teploiemnist-runs-v1',UKEY='lab4-teploiemnist-ui-v1';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
+const num=v=>{if(v==null)return NaN;v=String(v).trim().replace(/\s/g,'').replace(',','.');return v===''?NaN:Number(v)};
+const fmt=(x,d)=>isFinite(x)?x.toFixed(d).replace('.',','):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const METALS={cu:{n:'мідь',s:'Cu',c:.385,tab:400,col:'#d9773f',st:'#a04a1d',rho:8.96},fe:{n:'залізо',s:'Fe',c:.449,tab:460,col:'#8c929c',st:'#5b616b',rho:7.87},al:{n:'алюміній',s:'Al',c:.897,tab:920,col:'#c7ccd4',st:'#8d939c',rho:2.70}};
+const CW=4.184;
+
+/* ---------- idb for photos & drawings ---------- */
+const idb={db:null,open(){return new Promise(r=>{try{const q=indexedDB.open('lab4-teploiemnist',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{this.db=q.result;r(true)};q.onerror=()=>r(false)}catch(_){r(false)}})},
+  get(k){return new Promise(r=>{if(!this.db)return r(null);try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result??null);q.onerror=()=>r(null)}catch(_){r(null)}})},
+  set(k,v){return new Promise(r=>{if(!this.db)return r(false);try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>r(true);t.onerror=()=>r(false)}catch(_){r(false)}})}};
+
+/* ---------- table ---------- */
+const COLS=['mb','tb','mw','tw','t'];
+const TROWS=[['mb','Маса тіла <i>m</i><sub>тіла</sub>, кг'],['tb','Початкова температура тіла <i>t</i><sub>тіла</sub>, °C'],['mw','Маса води <i>m</i><sub>води</sub>, кг'],['tw','Початкова температура води <i>t</i><sub>води</sub>, °C'],['t','Кінцева температура води і тіла <i>t</i>, °C'],['cw','Питома теплоємність води <i>c</i><sub>води</sub>, Дж/(кг·°C)'],['c','Питома теплоємність тіла <i>c</i><sub>тіла</sub>, Дж/(кг·°C)'],['sub','Речовина']];
+$('tbody').innerHTML=TROWS.map(([k,h])=>`<tr><th scope="row">${h}</th>${k==='cw'?'<td class="cw" colspan="3">4200</td>':[1,2,3].map(n=>`<td data-n="${n}"${k==='c'?' class="res"':''}>${k==='sub'?`<select id="r${n}_sub" data-save aria-label="Дослід ${n}: речовина"><option value="">—</option><option value="cu">мідь</option><option value="fe">залізо</option><option value="al">алюміній</option></select>`:`<input id="r${n}_${k}" data-save inputmode="decimal" aria-label="Дослід ${n}">`}</td>`).join('')}</tr>`).join('');
+$('epsBody').innerHTML=[1,2,3].map(n=>`<tr><td><b>${n}</b></td><td id="e${n}_s">—</td><td id="e${n}_c">—</td><td id="e${n}_t">—</td><td><input id="r${n}_eps" data-save inputmode="decimal" aria-label="Дослід ${n}: похибка"></td></tr>`).join('');
+const TBLW=$('tbl').parentNode;
+function placeTable(step){const t=TBLW;const slot=$('slot'+step);if(slot&&t.parentNode!==slot)slot.append(t)}
+
+/* ---------- saving fields ---------- */
+let data=store.get(KEY,{});
+function loadFields(){document.querySelectorAll('[data-save]').forEach(el=>{const k=el.type==='radio'?el.name:el.id;const v=data[k];if(v==null)return;if(el.type==='radio')el.checked=el.value===v;else el.value=v})}
+function saveField(el){const k=el.type==='radio'?el.name:el.id;data[k]=el.value;store.set(KEY,data)}
+document.addEventListener('input',e=>{if(e.target.matches('[data-save]')){saveField(e.target);refresh()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-save]')){saveField(e.target);refresh()}});
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+loadFields();if(!$('f_date').value){$('f_date').value=today();saveField($('f_date'))}
+
+/* ---------- prep check ---------- */
+function prep(){const a=data.p1,b=data.p2,c=num(data.p3);const msg=[];let bad=0,done=0;
+  if(a){done++;if(a!=='a'){bad++;msg.push('б) перегляньте означення питомої теплоємності')}}
+  if(b){done++;if(b!=='b'){bad++;msg.push('одиниця — інша')}}
+  if(isFinite(c)){done++;if(Math.abs(c-4200)>1){bad++;msg.push('в) перевірте значення c води')}}
+  const f=$('fbPrep');if(!done){f.className='fb';f.textContent='';return}
+  f.className='fb '+(bad?'bad':'ok');f.textContent=bad?'Уточніть: '+msg.join('; ')+'.':(done===3?'Усе правильно! Можна до експерименту.':'Поки що правильно.')}
+
+/* ---------- simulator ---------- */
+let runs=store.get(RKEY,{});let trial=1;let phase='solid';let anim=null;let hist=[];
+const sim={m:'cu',ms:25,ts:120,mw:70,tw:30};
+const TR=$('trials');TR.innerHTML=[1,2,3].map(n=>`<button type="button" data-t="${n}" aria-pressed="${n===1}">Дослід ${n}</button>`).join('');
+TR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||anim)return;trial=+b.dataset.t;markTrials();resetSim(true)});
+function markTrials(){TR.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.t===trial);b.classList.toggle('done',!!runs[b.dataset.t])});document.querySelectorAll('#tbl [data-n]').forEach(c=>c.classList.toggle('cur',+c.dataset.n===trial))}
+function link(r,n,key,d){const R=$(r),N=$(n);const set=v=>{v=Math.min(+R.max,Math.max(+R.min,v));if(!isFinite(v))return;sim[key]=v;R.value=v;N.value=v;drawScene()};
+  R.addEventListener('input',()=>set(+R.value));N.addEventListener('change',()=>set(num(N.value)));return set}
+const setMs=link('sMr','sM','ms'),setTs=link('sTr','sT','ts'),setMw=link('wMr','wM','mw'),setTw=link('wTr','wT','tw');
+$('sMetal').addEventListener('change',e=>{sim.m=e.target.value;drawScene()});
+const teq=()=>{const M=METALS[sim.m];return (sim.ms*M.c*sim.ts+sim.mw*CW*sim.tw)/(sim.ms*M.c+sim.mw*CW)};
+const waterY=()=>370-sim.mw*0.68;
+let cube={x:200,y:0,T:200,Tw:20};
+function cubeSize(){return 24+Math.cbrt(sim.ms/METALS[sim.m].rho)*15}
+function drawScene(){const M=METALS[sim.m],s=cubeSize();
+  if(!anim){cube.T=sim.ts;cube.Tw=sim.tw;cube.x=200;cube.y=326-s/2}
+  const box=$('cbox');box.setAttribute('x',-s/2);box.setAttribute('y',-s/2);box.setAttribute('width',s);box.setAttribute('height',s);box.setAttribute('fill',M.col);box.setAttribute('stroke',M.st);
+  $('clabel').textContent=M.s;$('clabel').setAttribute('fill',sim.m==='al'?'#3b4048':'#fff');
+  const g=Math.max(0,Math.min(1,(cube.T-35)/250));$('cglow').setAttribute('r',s*.6+s*1.1*g);$('cglow').setAttribute('opacity',g);
+  $('cube').setAttribute('transform',`translate(${cube.x} ${cube.y})`);
+  const wy=waterY();$('water').setAttribute('y',wy);$('water').setAttribute('height',372-wy);$('waterTop').setAttribute('y',wy);
+  const k=Math.max(0,Math.min(1,(cube.Tw-5)/50));$('water').setAttribute('fill',`rgb(${Math.round(78+120*k)},${Math.round(164-30*k)},${Math.round(230-90*k)})`);
+  $('dSolidT').textContent=(anim||phase==='done'?'—':fmt(sim.ts,0)+'°C');$('dSolidM').textContent=(anim||phase==='done'?'—':fmt(sim.ms,1)+' г');
+  $('dCalT').textContent=fmt(cube.Tw,2)+'°C';$('dWaterM').textContent=fmt(sim.mw,0)+' г';}
+function setPhase(p){phase=p;const S=p==='solid',W=p==='water';
+  $('paneS').style.display=S?'grid':'none';$('paneW').style.display=W?'grid':'none';
+  $('tabS').classList.toggle('on',S);$('tabW').classList.toggle('on',!S);
+  $('bNext').hidden=!(S||W);$('bBack').hidden=!(W||p==='ready');$('bStart').hidden=p!=='ready';$('bStart').disabled=false;
+  const li=[...$('insList').children];const cur=S?0:W?1:p==='done'?3:2;li.forEach((l,i)=>l.classList.toggle('now',i===cur));
+  const st=$('status');st.className='status';
+  if(S)st.textContent='Крок 1. Налаштуйте тверде тіло і натисніть «Далі».';
+  if(W)st.textContent='Крок 2. Налаштуйте воду в калориметрі і натисніть «Далі».';
+  if(p==='ready')st.textContent='Крок 3. Усе готово. Натисніть «Старт».';
+  if(p==='run')st.textContent='Кубик у калориметрі. Перемішуємо… Стежте за термометром.';
+  if(p==='done'){st.className='status ok';st.textContent=`Теплова рівновага встановилася. Зчитайте показ термометра калориметра й занесіть дані досліду ${trial} у таблицю.`}}
+$('bNext').addEventListener('click',()=>setPhase(phase==='solid'?'water':'ready'));
+$('bBack').addEventListener('click',()=>setPhase(phase==='ready'?'water':'solid'));
+$('bReset').addEventListener('click',()=>resetSim(false));
+function resetSim(fromTrial){if(anim){cancelAnimationFrame(anim);anim=null}hist=[];$('clock').textContent='';
+  ['sMetal','sMr','sM','sTr','sT','wMr','wM','wTr','wT'].forEach(i=>$(i).disabled=false);
+  setPhase('solid');drawScene();drawChart()}
+$('bStart').addEventListener('click',()=>{if(anim)return;['sMetal','sMr','sM','sTr','sT','wMr','wM','wTr','wT'].forEach(i=>$(i).disabled=true);$('bStart').disabled=true;$('bBack').hidden=true;setPhase('run');$('bStart').hidden=true;
+  const M=METALS[sim.m],T0=sim.ts,W0=sim.tw,TE=teq(),s=cubeSize(),x0=200,y0=326-s/2,x1=640-28,yTop=40,yIn=366-s/2,t0=performance.now();
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const D1=red?1:1800,D2=red?600:7000;hist=[];
+  const kS=4.2;const step=now=>{const e=now-t0;
+    if(e<D1){const p=e/D1;if(p<.35){const q=p/.35;cube.x=x0;cube.y=y0+(yTop-y0)*q}else if(p<.7){const q=(p-.35)/.35;cube.x=x0+(x1-x0)*q;cube.y=yTop}else{const q=(p-.7)/.3;cube.x=x1;cube.y=yTop+(yIn-yTop)*q*q}
+      cube.T=T0-(p*3);cube.Tw=W0}
+    else{const q=Math.min(1,(e-D1)/D2),f=Math.exp(-kS*q*1.6);cube.x=x1;cube.y=yIn;cube.T=TE+(T0-TE)*f;cube.Tw=TE-(TE-W0)*f;
+      const simt=Math.round(q*120);$('clock').textContent='Час: '+simt+' с';hist.push([simt,cube.T,cube.Tw]);
+      $('stirrer').setAttribute('transform',`translate(${Math.sin(e/90)*8} 0)`);
+      if(q>=1){cube.T=TE;cube.Tw=TE;drawScene();anim=null;$('stirrer').removeAttribute('transform');
+        runs[trial]={m:sim.m,ms:sim.ms,ts:T0,mw:sim.mw,tw:W0,t:Math.round(TE*100)/100};store.set(RKEY,runs);markTrials();setPhase('done');drawChart();return}}
+    drawScene();if(hist.length%4===0)drawChart();anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step)});
+function drawChart(){const sv=$('tchart'),W=sv.clientWidth||600,H=150,L=38,R=24,T=8,B=22;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const mx=Math.max(60,...hist.map(h=>h[1]),sim.ts);const top=Math.ceil(mx/40)*40;const X=t=>L+(W-L-R)*t/120,Y=v=>T+(H-T-B)*(1-v/top);
+  let s='';for(let v=0;v<=top;v+=top/4)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${Math.round(v)}</text>`;
+  for(let t=0;t<=120;t+=30)s+=`<text x="${X(t)}" y="${H-5}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${t} с</text>`;
+  if(hist.length){const p=i=>hist.map(h=>`${X(h[0]).toFixed(1)},${Y(h[i]).toFixed(1)}`).join(' ');s+=`<polyline points="${p(1)}" fill="none" stroke="#e2531c" stroke-width="2.5"/><polyline points="${p(2)}" fill="none" stroke="#1a78c2" stroke-width="2.5"/>`}
+  else s+=`<text x="${(W+L)/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".55">Графік з’явиться після «Старт»</text>`;
+  sv.innerHTML=s}
+const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('tchart'));
+
+$('bDrawer').addEventListener('click',()=>{const o=$('tcard').classList.toggle('open');$('bDrawer').setAttribute('aria-expanded',o);$('bDrawer').textContent=o?'Згорнути ▼':'Відкрити таблицю ▲'});
+/* ---------- table checks ---------- */
+const rowv=n=>({mb:num(data[`r${n}_mb`]),tb:num(data[`r${n}_tb`]),mw:num(data[`r${n}_mw`]),tw:num(data[`r${n}_tw`]),t:num(data[`r${n}_t`]),c:num(data[`r${n}_c`]),sub:data[`r${n}_sub`]||''});
+const cOf=r=>4200*r.mw*(r.t-r.tw)/(r.mb*(r.tb-r.t));
+$('bCheck').addEventListener('click',()=>{let bad=0,ok=0,miss=0;const notes=[];
+  [1,2,3].forEach(n=>{const r=rowv(n),run=runs[n];const mark=(id,good)=>{const el=$(`r${n}_${id}`);el.classList.remove('ok','bad');if(good==null)return;el.classList.add(good?'ok':'bad');good?ok++:bad++};
+    if(run){mark('mb',Math.abs(r.mb-run.ms/1000)<6e-4);mark('tb',Math.abs(r.tb-run.ts)<.06);mark('mw',Math.abs(r.mw-run.mw/1000)<6e-4);mark('tw',Math.abs(r.tw-run.tw)<.06);mark('t',Math.abs(r.t-run.t)<.06);mark('sub',r.sub===run.m);
+      if(Math.abs(r.mb-run.ms)<.6)notes.push(`дослід ${n}: масу треба в кілограмах`)}
+    else{miss++}
+    const exp=cOf(r);if(isFinite(r.c)&&isFinite(exp))mark('c',Math.abs(r.c-exp)/exp<.015);else mark('c',null)});
+  const f=$('fbTbl');f.className='fb '+(bad?'bad':'ok');
+  f.textContent=bad?`Є помилки (${bad}) — їх позначено червоним.${notes.length?' Підказка: '+notes.join('; ')+'.':''} c тіла перевіряється за вашими ж числами з таблиці.`:(ok?'Усе, що заповнено, правильно!':'Заповніть таблицю, щоб перевірити.')+(miss?` Досліди без запуску симулятора: ${miss}.`:'')});
+
+/* ---------- answer fields: type / draw / photo ---------- */
+const ICON={type:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 15h10"/></svg>',draw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>',photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg>'};
+let photos={},draws={};const AF={};const PW=1000,PH=600;let photoWarn='';
+async function persist(k,v){const ok=await idb.set(k,JSON.parse(JSON.stringify(v)));return ok||store.set('lab4-'+k,v)}
+function stroke(g,s){if(!s.p.length)return;g.save();g.globalCompositeOperation=s.e?'destination-out':'source-over';g.strokeStyle=s.c;g.lineWidth=s.e?26:s.w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(s.p[0][0],s.p[0][1]);if(s.p.length===1)g.lineTo(s.p[0][0]+.1,s.p[0][1]);for(const q of s.p.slice(1))g.lineTo(q[0],q[1]);g.stroke();g.restore()}
+function shrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+function buildAF(box){const id=box.dataset.af;photos[id]=photos[id]||[];draws[id]=draws[id]||[];
+  box.innerHTML=`<div class="afb" role="tablist"><button type="button" role="tab" data-m="type" aria-selected="true">${ICON.type}Надрукувати</button><button type="button" role="tab" data-m="draw" aria-selected="false">${ICON.draw}Написати рукою</button><button type="button" role="tab" data-m="photo" aria-selected="false">${ICON.photo}Прикріпити фото</button></div>
+  <div class="pane" data-p="type"><textarea id="${id}" data-save aria-label="Надрукована відповідь"></textarea></div>
+  <div class="pane" data-p="draw" hidden><div class="tools"><button type="button" data-c="#1d4fb8" aria-pressed="true" aria-label="Синя ручка"><span class="sw" style="background:#1d4fb8"></span></button><button type="button" data-c="#18222f" aria-pressed="false" aria-label="Чорна ручка"><span class="sw" style="background:#18222f"></span></button><button type="button" data-c="#d23a2a" aria-pressed="false" aria-label="Червона ручка"><span class="sw" style="background:#d23a2a"></span></button><span class="sep"></span><button type="button" data-w="3" aria-pressed="true">Тонко</button><button type="button" data-w="7" aria-pressed="false">Товсто</button><button type="button" data-er aria-pressed="false">Гумка</button><span class="sep"></span><button type="button" data-undo>↶ Скасувати</button><button type="button" data-clear>Очистити</button></div><div class="pad"><canvas width="${PW}" height="${PH}" aria-label="Поле для письма від руки"></canvas></div><p class="small mut" style="margin:6px 2px 0">Пишіть пальцем, стилусом або мишею. Усе зберігається автоматично.</p></div>
+  <div class="pane" data-p="photo" hidden><div class="ph"><input type="file" id="f_${id}" accept="image/*" multiple><label class="btn cold" for="f_${id}">${ICON.photo}Обрати або зняти фото</label><p class="small mut" style="margin:8px 0 0">Сфотографуйте сторінку зошита або перетягніть зображення сюди.</p></div><div class="thumbs"></div></div>`;
+  const ta=box.querySelector('textarea');ta.placeholder=box.dataset.ph||'';
+  const tabs=[...box.querySelectorAll('.afb button')],panes=[...box.querySelectorAll('.pane')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));panes.forEach(p=>p.hidden=p.dataset.p!==t.dataset.m);if(t.dataset.m==='draw')redraw()}));
+  const cv=box.querySelector('canvas'),g=cv.getContext('2d');let pen={c:'#1d4fb8',w:3,e:false},cur=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)*PW/r.width),Math.round((e.clientY-r.top)*PH/r.height)]};
+  function redraw(){g.clearRect(0,0,PW,PH);draws[id].forEach(s=>stroke(g,s))}
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:pen.c,w:pen.w,e:pen.e,p:[pt(e)]};draws[id].push(cur);redraw()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const x of ev)cur.p.push(pt(x));redraw()});
+  const end=()=>{if(!cur)return;cur=null;saveDraws();marks()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  box.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{pen.c=b.dataset.c;pen.e=false;box.querySelectorAll('[data-c],[data-er]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  box.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{pen.w=+b.dataset.w;box.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  box.querySelector('[data-er]').addEventListener('click',e=>{pen.e=true;box.querySelectorAll('[data-c],[data-er]').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget))});
+  box.querySelector('[data-undo]').addEventListener('click',()=>{draws[id].pop();redraw();saveDraws();marks()});
+  box.querySelector('[data-clear]').addEventListener('click',()=>{draws[id]=[];redraw();saveDraws();marks()});
+  const thumbs=box.querySelector('.thumbs'),inp=box.querySelector('input[type=file]'),drop=box.querySelector('.ph');
+  function renderPh(){thumbs.replaceChildren(...photos[id].map((src,i)=>{const f=document.createElement('figure');const im=new Image();im.src=src;im.alt=`Фото ${i+1}`;const b=document.createElement('button');b.type='button';b.textContent='Видалити';b.addEventListener('click',()=>{photos[id].splice(i,1);renderPh();savePhotos()});f.append(im,b);return f}));
+    if(photoWarn){const p=document.createElement('p');p.className='small';p.style.color='var(--bad)';p.textContent=photoWarn;thumbs.append(p)}marks()}
+  async function add(list){for(const f of list){if(f.type&&!f.type.startsWith('image/'))continue;try{photos[id].push(await shrink(f))}catch(_){}}renderPh();savePhotos()}
+  inp.addEventListener('change',()=>{add([...inp.files]);inp.value=''});
+  drop.addEventListener('dragover',e=>{e.preventDefault()});drop.addEventListener('drop',e=>{e.preventDefault();add([...e.dataTransfer.files])});
+  ta.addEventListener('input',marks);
+  function marks(){const has={type:!!ta.value.trim(),draw:draws[id].length>0,photo:photos[id].length>0};tabs.forEach(t=>t.classList.toggle('has',has[t.dataset.m]));refresh()}
+  AF[id]={redraw,renderPh,marks,png(){let y0=PH,y1=0;draws[id].forEach(s=>s.p.forEach(q=>{if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}));y0=Math.max(0,Math.floor((y0-40)/22)*22);y1=Math.min(PH,Math.ceil((y1+40)/22)*22);if(y1-y0<132){y1=Math.min(PH,y0+132)}const H=y1-y0;
+    const c=document.createElement('canvas');c.width=PW;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,H);x.strokeStyle='#e4ecf5';x.lineWidth=1;for(let i=0;i<PW;i+=22){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,H);x.stroke()}for(let j=0;j<H;j+=22){x.beginPath();x.moveTo(0,j+.5);x.lineTo(PW,j+.5);x.stroke()}
+    const o=document.createElement('canvas');o.width=PW;o.height=PH;const og=o.getContext('2d');draws[id].forEach(s=>stroke(og,s));x.drawImage(o,0,y0,PW,H,0,0,PW,H);return c.toDataURL('image/jpeg',.9)}}}
+document.querySelectorAll('.af').forEach(buildAF);
+async function saveDraws(){await persist('draws',draws)}
+async function savePhotos(){const ok=await persist('photos',photos);const w=ok?'':'Фото не вдалося зберегти в браузері: вони потраплять у PDF, але зникнуть після перезавантаження. Здайте звіт, не закриваючи сторінку.';if(w!==photoWarn){photoWarn=w;Object.values(AF).forEach(a=>a.renderPh())}}
+const afFilled=id=>!!(data[id]||'').trim()||(draws[id]||[]).length>0||(photos[id]||[]).length>0;
+loadFields();
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ctabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.af[data-af^=c]').forEach(a=>{if(/^c\d$/.test(a.dataset.af))a.hidden=a.dataset.af!==b.dataset.c});AF[b.dataset.c].redraw()});
+
+/* ---------- Q2, eps ---------- */
+$('bQ2').addEventListener('click',()=>{const v=num(data.q2),f=$('fbQ2');if(!isFinite(v)){f.className='fb bad';f.textContent='Введіть число.';return}
+  const ok=Math.abs(v-500)<=5;f.className='fb '+(ok?'ok':'bad');f.textContent=ok?'Правильно!':'Не зовсім. Перевірте значення, зчитані з графіка, і одиниці вимірювання.'});
+function epsRows(){[1,2,3].forEach(n=>{const r=rowv(n),M=METALS[r.sub];$(`e${n}_s`).textContent=M?M.n:'—';$(`e${n}_c`).textContent=isFinite(r.c)?fmt(r.c,0):'—';$(`e${n}_t`).textContent=M?M.tab:'—'})}
+$('bEps').addEventListener('click',()=>{let bad=0,ok=0;[1,2,3].forEach(n=>{const r=rowv(n),M=METALS[r.sub],e=num(data[`r${n}_eps`]),el=$(`r${n}_eps`);el.classList.remove('ok','bad');if(!M||!isFinite(r.c)||!isFinite(e))return;const exp=Math.abs(1-r.c/M.tab)*100;const g=Math.abs(e-exp)<=.6;el.classList.add(g?'ok':'bad');g?ok++:bad++});
+  const f=$('fbEps');f.className='fb '+(bad?'bad':'ok');f.textContent=bad?'Перевірте обчислення в позначених рядках.':ok?'Усе правильно!':'Спочатку заповніть c тіла та речовину в таблиці, а тоді ε.'});
+
+/* ---------- bars ---------- */
+function bars(){const rows=[1,2,3].map(n=>({n,...rowv(n)})).filter(r=>METALS[r.sub]&&isFinite(r.c));
+  if(!rows.length){$('bars').innerHTML='<p class="mut small" style="margin:0">Тут з’являться ваші значення, щойно ви впишете c<sub>тіла</sub> і речовину в таблицю.</p>';return}
+  const mx=Math.max(...rows.map(r=>Math.max(r.c,METALS[r.sub].tab)))*1.1;
+  $('bars').innerHTML=rows.map(r=>{const M=METALS[r.sub];return `<div class="bar"><div><b>Дослід ${r.n}</b><div class="small mut">${M.n}</div></div><div class="tr"><div class="b" style="width:${Math.max(2,r.c/mx*100)}%;background:var(--hot)">ваше: ${esc(fmt(r.c,0))}</div><div class="b" style="width:${M.tab/mx*100}%;background:var(--cold)">таблиця: ${M.tab}</div></div></div>`}).join('')}
+
+/* ---------- steps & progress ---------- */
+const STEPS=['Титул','Підготовка','Експеримент','Опрацювання','Аналіз','Запитання','Творче','Звіт'];
+const filled=k=>isFinite(num(data[k]))||(!!data[k]&&String(data[k]).trim()!=='');
+function stepDone(i){switch(i){case 0:return filled('f_class')&&filled('f_name');case 1:return !!data.p1&&!!data.p2&&filled('p3');
+  case 2:return [1,2,3].every(n=>COLS.every(c=>filled(`r${n}_${c}`))&&filled(`r${n}_sub`));case 3:return [1,2,3].every(n=>filled(`r${n}_c`)&&afFilled('c'+n));
+  case 4:return afFilled('concl');case 5:return afFilled('q1')&&filled('q2')&&!!data.q3&&afFilled('q3w');case 6:return afFilled('creat');default:return false}}
+let cur=0;
+function refresh(){if(!$('chips').children.length)$('chips').append(...STEPS.map((nm,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=`<span class="n">${i}</span><span class="t">${nm}</span>`;b.addEventListener('click',()=>go(i));return b}));
+  [...$('chips').children].forEach((b,i)=>{const d=stepDone(i);b.dataset.st=d?'done':'';b.querySelector('.n').textContent=d?'✓':String(i);if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  prep();bars();epsRows();
+  const items=[['Клас, прізвище та ім’я',0],['Підготовка',1],['Таблиця вимірювань (3 досліди)',2],['Обчислення c тіла',3],['Висновок',4],['Контрольні запитання',5],['Творче завдання',6]];
+  $('checklist').innerHTML=items.map(([t,i])=>`<li class="${stepDone(i)?'ok':''}">${t}</li>`).join('')+`<li class="${afFilled('star')||filled('r1_eps')?'ok':''}">Завдання «із зірочкою» (за бажанням)</li>`}
+function go(i,noScroll){cur=Math.max(0,Math.min(7,i));document.querySelectorAll('.step').forEach(s=>s.hidden=+s.dataset.step!==cur);
+  if(cur===2||cur===3)placeTable(cur);if(cur===2){drawScene();drawChart()}
+  if(cur===2&&!noScroll&&matchMedia('(min-width:901px)').matches){requestAnimationFrame(()=>document.querySelector('.lab').scrollIntoView({behavior:'smooth',block:'start'}));noScroll=true}if(cur===3){const a=document.querySelector('.af[data-af^=c]:not([hidden])');if(a)AF[a.dataset.af].redraw()}
+  document.querySelectorAll(`.step[data-step="${cur}"] .af`).forEach(a=>AF[a.dataset.af].redraw());
+  store.set(UKEY,{step:cur});try{history.replaceState(null,'','#step-'+cur)}catch(_){}refresh();if(!noScroll)window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+window.addEventListener('hashchange',()=>{const m=/^#step-(\d)$/.exec(location.hash);if(m&&+m[1]!==cur)go(+m[1])});
+
+/* ---------- wipe ---------- */
+$('bWipe').addEventListener('click',()=>$('wipeAsk').hidden=false);$('bWipeNo').addEventListener('click',()=>$('wipeAsk').hidden=true);
+$('bWipeYes').addEventListener('click',async()=>{data={};runs={};photos={};draws={};store.del(KEY);store.del(RKEY);store.del(UKEY);await idb.set('photos',{});await idb.set('draws',{});location.hash='#step-0';location.reload()});
+
+/* ---------- PDF report ---------- */
+let DL=null;try{if(window.claude&&typeof claude.use==='function')claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(_){}
+const el=(t,css,txt)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e};
+const ddmm=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(s||'')};
+function block(R,id,title){const has=afFilled(id);
+  if(title){const h=el('div','font-weight:700;padding:6px 0 3px',title);h.dataset.keep='1';R.append(h)}
+  if(!has){R.append(el('div','color:#999;font-style:italic;padding-bottom:6px','— не заповнено —'));return}
+  const t=(data[id]||'').trim();
+  if(t){const lines=t.split('\n');lines.forEach((ln,i)=>R.append(el('div',`white-space:pre-wrap;border-left:3px solid #e2531c;background:#fbf7f1;padding:${i?0:6}px 10px ${i===lines.length-1?6:0}px;min-height:1.45em`,ln||' ')));R.append(el('div','height:6px'))}
+  if((draws[id]||[]).length){const b=el('div','margin:0 0 8px');const im=new Image();im.src=AF[id].png();im.style.cssText='display:block;width:100%;border:1px solid #ddd;border-radius:6px';b.append(el('div','font-size:11px;color:#666;margin-bottom:3px','Записано від руки:'),im);R.append(b)}
+  (photos[id]||[]).forEach((src,i)=>{const b=el('div','margin:0 0 8px;text-align:center');const im=new Image();im.src=src;im.style.cssText='max-width:100%;max-height:900px;border:1px solid #ddd;border-radius:6px';b.append(im,el('div','font-size:11px;color:#666',`Фото ${i+1}`));R.append(b)})}
+function report(){const R=el('div','width:720px;background:#fff;color:#111;font:13px/1.45 Manrope,Arial,sans-serif');
+  const H=(t)=>{const h=el('h2','font:700 16px Unbounded,Arial,sans-serif;color:#e2531c;margin:0;padding:12px 0 6px',t);h.dataset.keep='1';R.append(h)}
+  const top=el('div','display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #e2531c;padding-bottom:6px;margin-bottom:8px');
+  top.append(el('div','',`Клас: ${data.f_class||'____'}`),el('div','font-weight:700',`Прізвище та ім’я: ${data.f_name||'______________'}`),el('div','',`Дата: ${ddmm(data.f_date)}`));R.append(top);
+  R.append(el('div','font:800 20px Unbounded,Arial,sans-serif;text-align:center;margin:6px 0','ЛАБОРАТОРНА РОБОТА № 4'));
+  const m=el('div','margin-bottom:6px');m.innerHTML='<p style="margin:3px 0"><b>Тема.</b> Визначення питомих теплоємностей речовин.</p><p style="margin:3px 0"><b>Мета:</b> визначити питому теплоємність деяких речовин у твердому стані.</p><p style="margin:3px 0"><b>Обладнання:</b> інтерактивна симуляція (мірний циліндр; калориметр; термометр; ваги; металеві кубики; вода).</p>';R.append(m);
+  H('Підготовка');const pp=el('div');const P1={a:'кількість теплоти, яку треба передати 1 кг речовини, щоб нагріти її на 1 °C',b:'кількість теплоти, потрібну, щоб розплавити 1 кг речовини',c:'температуру, за якої речовина починає нагріватися'},P2={a:'Дж/кг',b:'Дж/(кг·°C)',c:'Вт/(м·°C)'};
+  pp.append(el('p','margin:3px 0',`Питома теплоємність характеризує: ${P1[data.p1]||'—'}`),el('p','margin:3px 0',`Одиниця: ${P2[data.p2]||'—'}`),el('p','margin:3px 0',`c води = ${data.p3||'—'} Дж/(кг·°C)`));R.append(pp);
+  H('Результати вимірювань і обчислень');
+  const tb=el('table','border-collapse:collapse;width:100%;font-size:11.5px;break-inside:avoid');const th='border:1px solid #888;padding:4px;text-align:center;background:#f3f0ea;font-weight:700',td='border:1px solid #888;padding:5px;text-align:center';
+  const hd=['№','m тіла, кг','t тіла, °C','m води, кг','t води, °C','t, °C','c води, Дж/(кг·°C)','c тіла, Дж/(кг·°C)','Речовина'];
+  tb.innerHTML='<tr>'+hd.map(h=>`<th style="${th}">${h}</th>`).join('')+'</tr>'+[1,2,3].map(n=>`<tr><td style="${td}">${n}</td>${COLS.map(c=>`<td style="${td}">${esc(data[`r${n}_${c}`]||'')}</td>`).join('')}<td style="${td}">4200</td><td style="${td};font-weight:700">${esc(data[`r${n}_c`]||'')}</td><td style="${td}">${esc(METALS[data[`r${n}_sub`]]?.n||'')}</td></tr>`).join('');R.append(tb);
+  const sr=Object.keys(runs);if(sr.length)R.append(el('div','font-size:10.5px;color:#777;margin-top:4px','Дані з вбудованого симулятора калориметра; табличні значення: мідь 400, залізо 460, алюміній 920 Дж/(кг·°C).'));
+  H('Опрацювання результатів: c тіла = c води · m води · (t − t води) / (m тіла · (t тіла − t))');[1,2,3].forEach(n=>block(R,'c'+n,'Дослід '+n));
+  H('Аналіз експерименту та висновок');block(R,'concl');
+  H('Контрольні запитання');block(R,'q1','1. Які теплові втрати не враховані у даному методі?');
+  R.append(el('div','font-weight:700;margin:6px 0 4px',`2. Питома теплоємність речовини (m = 2 кг): c = ${data.q2||'—'} Дж/(кг·°C)`));block(R,'q2w','Розв’язання:');
+  R.append(el('div','font-weight:700;margin:6px 0 4px',`3. Деталь швидше охолоне: ${data.q3==='w'?'у воді':data.q3==='o'?'у маслі':'—'}`));block(R,'q3w','Пояснення:');
+  H('Творче завдання');block(R,'creat','Спосіб визначення питомої теплоємності рідини:');
+  H('Завдання «із зірочкою»: відносна похибка');R.append(el('div','margin-bottom:4px',[1,2,3].map(n=>`ε${n} = ${data[`r${n}_eps`]||'—'} %`).join('   ·   ')));block(R,'star');
+  return R}
+function fileName(){const s=`ЛР4 ${data.f_name||'учень'} ${data.f_class||''} ${ddmm(data.f_date)}`.replace(/[^\p{L}\p{N} ._-]/gu,'').trim().replace(/\s+/g,'_');return s+'.pdf'}
+$('bPdf').addEventListener('click',async()=>{const f=$('fbPdf'),b=$('bPdf');
+  if(!window.jspdf||!window.html2canvas){f.className='fb bad';f.textContent='Не завантажився модуль PDF. Перевірте інтернет і оновіть сторінку — записи не зникнуть.';return}
+  if(!data.f_name){f.className='fb bad';f.textContent='Спочатку впишіть прізвище та ім’я на титулі (крок 0).';return}
+  b.disabled=true;f.className='fb ok';f.textContent='Створюю PDF… Якщо фото багато, це може тривати до хвилини.';
+  const host=el('div','position:fixed;left:-12000px;top:0;width:720px;background:#fff');const R=report();host.append(R);document.body.append(host);
+  try{await Promise.all([...R.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});const X=10,TOP=12,BOT=285,WMM=190;let y=TOP,page=1;
+    const kids=[...R.children];
+    for(let k=0;k<kids.length;k++){const node=kids[k];
+      const cv=await html2canvas(node,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:720});
+      if(!cv.width||!cv.height)continue;const mmpp=WMM/cv.width;let h=cv.height*mmpp;
+      if(node.dataset.keep&&y+h+25>BOT&&y>TOP){pdf.addPage();y=TOP}
+      if(h<=BOT-TOP){if(y+h>BOT){pdf.addPage();y=TOP}pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',X,y,WMM,h);y+=h+1.5}
+      else{let sy=0;while(sy<cv.height){let avail=BOT-y;if(avail<20){pdf.addPage();y=TOP;avail=BOT-TOP}const sh=Math.min(cv.height-sy,Math.floor(avail/mmpp));const c=document.createElement('canvas');c.width=cv.width;c.height=sh;c.getContext('2d').drawImage(cv,0,sy,cv.width,sh,0,0,cv.width,sh);pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',X,y,WMM,sh*mmpp);y+=sh*mmpp+1.5;sy+=sh}}}
+    const n=pdf.getNumberOfPages();for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(150);pdf.text(i+' / '+n,200,292,{align:'right'})}
+    const blob=pdf.output('blob');
+    if(DL){try{await DL.save({filename:fileName(),data:blob});f.textContent='Готово! PDF збережено. Тепер прикріпіть його в Classroom.'}catch(err){f.className='fb bad';f.textContent=err&&err.code==='declined'?'Збереження скасовано. Натисніть кнопку ще раз.':'Не вдалося зберегти файл тут. Відкрийте сторінку в браузері на комп’ютері.'}}
+    else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fileName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);f.textContent='Готово! Файл «'+fileName()+'» у завантаженнях. Прикріпіть його в Classroom.'}
+  }catch(_){f.className='fb bad';f.textContent='Не вдалося створити PDF. Спробуйте ще раз; якщо не допоможе — видаліть кілька фото.'}
+  host.remove();
+  b.disabled=false});
+
+/* ---------- start ---------- */
+{const bg=getComputedStyle($('bgimg')).backgroundImage;const m=/^url\("(.*)"\)$/s.exec(bg);if(m)$('heroImg').src=m[1]}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const D=$('dust');D.innerHTML=Array.from({length:26},()=>{const sz=2+Math.random()*3;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--dx:${(Math.random()*120-60).toFixed(0)}px;animation-duration:${(14+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*28).toFixed(1)}s"></i>`}).join('')}
+(async()=>{await idb.open();const ph=await idb.get('photos')||store.get('lab4-photos',null)||{},dr=await idb.get('draws')||store.get('lab4-draws',null)||{};
+  Object.keys(AF).forEach(id=>{photos[id]=ph[id]||photos[id]||[];draws[id]=dr[id]||draws[id]||[];AF[id].renderPh();AF[id].redraw();AF[id].marks()});refresh()})();
+markTrials();resetSim(true);
+const ui=store.get(UKEY,{});const hm=/^#step-(\d)$/.exec(location.hash);go(hm?+hm[1]:(Number.isInteger(ui.step)?ui.step:0),true);
+}
+</script>
+</body>
+</html>
